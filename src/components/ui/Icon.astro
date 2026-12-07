@@ -22,7 +22,7 @@ const map = {
 
 const { name, size = 'md', class: className, label } = Astro.props;
 const Cmp = map[name];
-const a11y = label ? { 'aria-label': label, role: 'img' } : { 'aria-hidden': 'true' };
+const a11y = label ? { 'aria-label': label, role: 'img' as const } : { 'aria-hidden': 'true' as const };
 ---
 
 <Cmp class:list={['k-icon', size === 'sm' && 'k-icon--sm', className]} stroke-width={ICON_STROKE} {...a11y} />

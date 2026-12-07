@@ -19,7 +19,7 @@ const { label = 'Color', colors, selected, class: className } = Astro.props;
 					type="button"
 					class="k-swatch"
 					role="radio"
-					aria-checked={String(on)}
+					aria-checked={(on) ? "true" : "false"}
 					aria-label={c.name}
 					tabindex={on ? 0 : -1}
 					data-k-item

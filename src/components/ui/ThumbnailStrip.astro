@@ -13,7 +13,7 @@ const { label = 'Product views', items, selected, class: className } = Astro.pro
 <div class:list={['k-thumbs', className]} role="group" aria-label={label} data-k-select-group>
 	{
 		items.map((t) => (
-			<button type="button" class="k-thumb" aria-pressed={String(t.label === selected)} data-k-item data-value={t.label}>
+			<button type="button" class="k-thumb" aria-pressed={(t.label === selected) ? "true" : "false"} data-k-item data-value={t.label}>
 				<span class="k-thumb__img">
 					{t.src ? (
 						<img src={t.src} alt={t.alt ?? ''} loading="lazy" width="80" height="88" />
