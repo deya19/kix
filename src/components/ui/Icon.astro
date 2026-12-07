@@ -1,0 +1,28 @@
+---
+import {
+	Search, User, ShoppingBag, Heart, Menu, LayoutGrid, ChevronLeft, ChevronRight, ChevronUp, ChevronDown,
+	Plus, Minus, X, SquarePen, Lock, Truck, ShieldCheck, RefreshCw, Gift, Star, Share, Bookmark, Eye, EyeOff,
+} from '@lucide/astro';
+import { ICON_STROKE, type IconName } from './icons';
+
+interface Props {
+	name: IconName;
+	size?: 'md' | 'sm';
+	class?: string;
+	label?: string;
+}
+
+const map = {
+	search: Search, user: User, bag: ShoppingBag, heart: Heart, menu: Menu,
+	grid: LayoutGrid, 'chevron-left': ChevronLeft, 'chevron-right': ChevronRight, 'chevron-up': ChevronUp, 'chevron-down': ChevronDown,
+	plus: Plus, minus: Minus, close: X, customize: SquarePen, 'secure-bag': Lock,
+	truck: Truck, shield: ShieldCheck, refresh: RefreshCw, gift: Gift, star: Star,
+	share: Share, bookmark: Bookmark, eye: Eye, 'eye-off': EyeOff,
+} satisfies Record<IconName, unknown>;
+
+const { name, size = 'md', class: className, label } = Astro.props;
+const Cmp = map[name];
+const a11y = label ? { 'aria-label': label, role: 'img' } : { 'aria-hidden': 'true' };
+---
+
+<Cmp class:list={['k-icon', size === 'sm' && 'k-icon--sm', className]} stroke-width={ICON_STROKE} {...a11y} />

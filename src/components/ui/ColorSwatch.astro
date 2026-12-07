@@ -1,0 +1,37 @@
+---
+interface Props {
+	label?: string;
+	/** `color` is product color data (a hex from the catalog) or a CSS var() token. */
+	colors: { name: string; color: string; value?: string }[];
+	selected?: string;
+	class?: string;
+}
+
+const { label = 'Color', colors, selected, class: className } = Astro.props;
+---
+
+<div class:list={['k-swatches', className]} role="radiogroup" aria-label={label} data-k-select-group>
+	{
+		colors.map((c) => {
+			const on = (c.value ?? c.name) === selected;
+			return (
+				<button
+					type="button"
+					class="k-swatch"
+					role="radio"
+					aria-checked={String(on)}
+					aria-label={c.name}
+					tabindex={on ? 0 : -1}
+					data-k-item
+					data-value={c.value ?? c.name}
+					style={`--swatch: ${c.color}`}
+				/>
+			);
+		})
+	}
+</div>
+
+<script>
+	import { initSelectGroups } from '../../scripts/select-group';
+	initSelectGroups();
+</script>

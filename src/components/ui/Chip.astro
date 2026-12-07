@@ -1,0 +1,25 @@
+---
+interface Props {
+	label?: string;
+	items: string[];
+	selected?: string;
+	class?: string;
+}
+
+const { label = 'Filter', items, selected, class: className } = Astro.props;
+---
+
+<div class:list={['k-chips', className]} role="group" aria-label={label} data-k-select-group>
+	{
+		items.map((item) => (
+			<button type="button" class="k-chip" aria-pressed={String(item === selected)} data-k-item data-value={item}>
+				{item}
+			</button>
+		))
+	}
+</div>
+
+<script>
+	import { initSelectGroups } from '../../scripts/select-group';
+	initSelectGroups();
+</script>

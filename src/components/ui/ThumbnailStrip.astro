@@ -1,0 +1,36 @@
+---
+interface Props {
+	label?: string;
+	/** `src` missing → a marked placeholder tile (no photo for that view yet). */
+	items: { label: string; src?: string; alt?: string }[];
+	selected?: string;
+	class?: string;
+}
+
+const { label = 'Product views', items, selected, class: className } = Astro.props;
+---
+
+<div class:list={['k-thumbs', className]} role="group" aria-label={label} data-k-select-group>
+	{
+		items.map((t) => (
+			<button type="button" class="k-thumb" aria-pressed={String(t.label === selected)} data-k-item data-value={t.label}>
+				<span class="k-thumb__img">
+					{t.src ? (
+						<img src={t.src} alt={t.alt ?? ''} loading="lazy" width="80" height="88" />
+					) : (
+						<span class="k-thumb__placeholder" data-placeholder="product-view">
+							{/* PLACEHOLDER: no photo for this view yet */}
+							No photo
+						</span>
+					)}
+				</span>
+				{t.label}
+			</button>
+		))
+	}
+</div>
+
+<script>
+	import { initSelectGroups } from '../../scripts/select-group';
+	initSelectGroups();
+</script>

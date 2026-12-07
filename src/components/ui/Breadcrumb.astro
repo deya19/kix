@@ -1,0 +1,19 @@
+---
+interface Props {
+	items: { label: string; href?: string }[];
+	class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class:list={['k-breadcrumb', className]}>
+	{
+		items.map((item, i) => (
+			<>
+				{i > 0 && <span class="k-breadcrumb__sep" aria-hidden="true">/</span>}
+				{i === items.length - 1 || !item.href ? <span aria-current={i === items.length - 1 ? 'page' : undefined}>{item.label}</span> : <a href={item.href}>{item.label}</a>}
+			</>
+		))
+	}
+</nav>

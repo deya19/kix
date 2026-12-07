@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+type Props = {
+	variant?: 'primary' | 'secondary';
+	size?: 'lg' | 'md' | 'sm';
+	href?: string;
+	icon?: IconName;
+	trailingIcon?: IconName;
+	block?: boolean;
+	/** Sheet-only: force a visual state for documentation. */
+	state?: 'hover' | 'pressed';
+	class?: string;
+} & Omit<HTMLAttributes<'button'>, 'class'>;
+
+const { variant = 'primary', size = 'lg', href, icon, trailingIcon, block, state, class: className, type = 'button', ...rest } = Astro.props;
+const classes = [
+	'k-btn', `k-btn--${variant}`, size !== 'lg' && `k-btn--${size}`, block && 'k-btn--block',
+	trailingIcon && 'k-btn--has-trail', state && `is-${state}`, className,
+];
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class:list={classes} href={href} type={href ? undefined : type} {...rest}>
+	{icon && <Icon name={icon} />}
+	<span class="k-btn__label"><slot /></span>
+	{trailingIcon && <Icon name={trailingIcon} size="sm" />}
+</Tag>

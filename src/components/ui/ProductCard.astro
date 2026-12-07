@@ -1,0 +1,42 @@
+---
+import Badge, { type BadgeVariant } from './Badge.astro';
+import IconButton from './IconButton.astro';
+import Rating from './Rating.astro';
+
+export interface ProductCardData {
+	name: string;
+	href: string;
+	image: { src: string; alt: string };
+	price: string;
+	/** Only when Wix reports a compare-at price. */
+	compareAtPrice?: string;
+	badge?: { label: string; variant: BadgeVariant };
+	/** Only with a real reviews source. */
+	rating?: number;
+	tone?: 'rose' | 'mint' | 'apricot' | 'pink';
+}
+
+interface Props {
+	product: ProductCardData;
+	class?: string;
+}
+
+const { product: p, class: className } = Astro.props;
+const onSale = Boolean(p.compareAtPrice);
+---
+
+<article class:list={['k-card', className]}>
+	<div class:list={['k-card__media', p.tone && `k-card__media--${p.tone}`]}>
+		<a href={p.href} tabindex="-1" aria-hidden="true">
+			<img src={p.image.src} alt={p.image.alt} loading="lazy" width="640" height="640" />
+		</a>
+		{p.badge && <Badge variant={p.badge.variant} size="sm" class="k-card__badge">{p.badge.label}</Badge>}
+		<IconButton icon="bag" label={`Add ${p.name} to bag`} variant="solid" size="sm" class="k-card__add" />
+	</div>
+	<h3 class="k-card__name"><a href={p.href}>{p.name}</a></h3>
+	<p class:list={['k-card__price', onSale && 'k-card__price--sale']}>
+		<span>{p.price}</span>
+		{onSale && <s class="k-card__was"><span class="sr-only">Was </span>{p.compareAtPrice}</s>}
+	</p>
+	{p.rating !== undefined && <Rating value={p.rating} />}
+</article>

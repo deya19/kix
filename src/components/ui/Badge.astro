@@ -1,0 +1,13 @@
+---
+export type BadgeVariant = 'new-release' | 'new' | 'sale' | 'sale-solid' | 'bestseller' | 'limited' | 'in-stock' | 'customizable';
+
+interface Props {
+	variant: BadgeVariant;
+	size?: 'md' | 'sm';
+	class?: string;
+}
+
+const { variant, size = 'md', class: className } = Astro.props;
+---
+
+<span class:list={['k-badge', `k-badge--${variant}`, size === 'sm' && 'k-badge--sm', className]}><slot /></span>

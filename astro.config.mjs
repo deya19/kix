@@ -4,6 +4,7 @@ import wix from "@wix/astro";
 import wixPages from "@wix/astro-pages";
 
 import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
 import wixHostingAdapter from "@wix/astro-wix-hosting-adapter";
 
 // https://astro.build/config
@@ -17,4 +18,8 @@ export default defineConfig({
   },
 
   output: "server",
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

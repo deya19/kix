@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+type Props = {
+	label: string;
+	icon?: IconName;
+	class?: string;
+} & Omit<HTMLAttributes<'input'>, 'class'>;
+
+const { label, icon, type = 'text', class: className, ...rest } = Astro.props;
+const isPassword = type === 'password';
+---
+
+<label class:list={['k-field', className]} data-k-field>
+	{icon && <Icon name={icon} class="k-field__icon" />}
+	<span class="sr-only">{label}</span>
+	<input type={type} {...rest} />
+	{
+		isPassword && (
+			<button type="button" class="k-field__toggle" aria-label="Show password" aria-pressed="false" data-k-password-toggle>
+				<Icon name="eye" />
+			</button>
+		)
+	}
+</label>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('[data-k-password-toggle]').forEach((btn) => {
+		btn.addEventListener('click', (e) => {
+			e.preventDefault();
+			const input = btn.parentElement?.querySelector('input');
+			if (!input) return;
+			const show = input.type === 'password';
+			input.type = show ? 'text' : 'password';
+			btn.setAttribute('aria-pressed', String(show));
+			btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+		});
+	});
+</script>
