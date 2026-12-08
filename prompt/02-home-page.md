@@ -1,6 +1,6 @@
 # 02 · Home page
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -56,7 +56,7 @@ Status: approved
 - [x] 5. Desktop pass: screenshot at 1440, compare with the design, list differences, fix, repeat.
 - [x] 6. Phone pass: 390px screenshot (CDP emulation), no horizontal scroll.
 - [x] 7. `npm run check`, `npm run build`, hex grep (check: all pass).
-- [ ] 8. Commit, then `npm run release -- --version-type minor --comment "Home page"` (check: live URL shows the page at 1440 and 390).
+- [x] 8. Commit, then `npm run release -- --version-type minor --comment "Home page"` (check: live URL shows the page at 1440 and 390).
 
 ## Files
 
@@ -88,4 +88,27 @@ Status: approved
 
 ## Result
 
-Filled at close-out.
+Shipped `/` with all eight sections, released to https://headless-vvqxwkgqbsx-deyasaleh2-140a.wix-site-host.com (commits df0779f, 77eb7db). Store data is `src/data/mock.ts` (12 `ProductSummary`, 11 `Category`), typed with the kit's `types.ts` copied to `src/wix/storefront/types.ts`. Checked at 1440 and 390 locally and live: carousels (next, prev with wrap, dots, arrow keys), one `h1`, no broken images, no horizontal scroll at 390.
+
+**Differences from the plan**
+
+- One `site/StageCarousel.astro` serves both hero and banner (`variant`), instead of separate `HomeHero` and `PromoBanner`.
+- Scale: the design runs about 1.86× the sheet's base sizes. The plan's DS-size controls looked half-size next to the design, so storefront-scale tokens were added (`text-stage` 96, `text-section` 52, `text-lead` 30, `text-card-lg` 22, `text-price-lg` 28, `control-xl` 76 and others) with new variants: `NavBar variant="bar"`, `Button size="xl"`, `IconButton variant="round"`, `ProductCard size="lg"` / `layout="inline"` / `aspect`, plus `CarouselDots`. All are on `/design-system` in a new Storefront panel.
+- Stage backgrounds are six `stage-*` tokens sampled from each photo's edge; the photo fades into them with a radial mask so the shoe floats.
+- The card bag button links to the product page (`Choose options for …`), following the kit's rule that products with options are picked on the PDP.
+- Nav marks no link as current: MEN is bold in the design, but the home page isn't the Men page.
+- Layout now emits a description, canonical and Open Graph tags, forced to https off localhost (a second release fixed `http://` URLs from the Wix worker).
+- Starter `Hero`/`Welcome` components and their SVGs were removed.
+
+**Remaining differences from the design:** hero stage is tan (the Court 1 Retro photo's backdrop) rather than cream; the banner is mint with a low-top rather than dusty pink with a high-top; no star ratings; card bag buttons are 52px (design ~70px); member perk copy is neutral; no social icons; Inter Tight is wider than the design's condensed face.
+
+**Values estimated from the image:** every storefront type size, stage heights (752 / 543), section spacing (88–96px), grid gaps, perk tile height, footer column widths, dot and arrow sizes.
+
+**Lessons**
+
+- An image with `height: 100%` inside an auto-sized grid row doesn't resolve; the row grows to the image's intrinsic size. Pin the row (`grid-template-rows: minmax(0, 1fr)`) with a fixed container height.
+- `Astro.url` on Wix hosting is `http:`; absolute URLs for SEO tags must be forced to https.
+- `curl` in this shell fails TLS (exit 60); verify live pages through headless Chrome instead.
+
+**One-pass prompt:** "Build plan 02 home page: storefront-scale tokens (design ≈1.86× sheet), one StageCarousel for hero + banner with photo-matched stage tokens and a radial fade, catalog photos as WebP, neutral perks, disabled newsletter, no socials, https SEO URLs, then release."
+
