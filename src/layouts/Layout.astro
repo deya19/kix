@@ -13,6 +13,8 @@ interface Props {
 
 const { title = 'Kix', description, image, canvas = 'warm' } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+// Wix hosting's worker sees http behind its TLS edge; public URLs are always https.
+if (url.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(url.hostname)) url.protocol = 'https:';
 const imageUrl = image ? new URL(image, url).href : undefined;
 ---
 
