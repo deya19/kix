@@ -4,13 +4,15 @@ import IconButton from './IconButton.astro';
 interface Props {
 	links: { label: string; href: string }[];
 	current?: string;
+	/** boxed: the sheet's bordered nav. bar: the full-width site header (links centered). */
+	variant?: 'boxed' | 'bar';
 	class?: string;
 }
 
-const { links, current, class: className } = Astro.props;
+const { links, current, variant = 'boxed', class: className } = Astro.props;
 ---
 
-<header class:list={['k-nav', className]}>
+<header class:list={['k-nav', variant === 'bar' && 'k-nav--bar', className]}>
 	<!-- PLACEHOLDER: Kix wordmark (text) until a real logo asset exists -->
 	<a href="/" class="k-nav__brand" data-placeholder="kix-wordmark">KIX</a>
 	<nav aria-label="Main">

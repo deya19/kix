@@ -1,0 +1,40 @@
+---
+/** Site footer: wordmark, link columns and the newsletter (a disabled placeholder until a form exists). */
+import IconButton from '../ui/IconButton.astro';
+import Input from '../ui/Input.astro';
+import { footerColumns } from '../../data/home';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="k-footer">
+	<div class="k-footer__brand">
+		<!-- PLACEHOLDER: Kix wordmark (text) until a real logo asset exists -->
+		<a href="/" class="k-nav__brand" data-placeholder="kix-wordmark">KIX</a>
+		<p class="k-footer__legal">© {year} Kix. All rights reserved.</p>
+	</div>
+	{
+		footerColumns.map((col) => (
+			<nav class="k-footer__col" aria-label={col.title}>
+				<p class="k-footer__title">{col.title}</p>
+				<ul>
+					{col.links.map((l) => (
+						<li>
+							<a href={l.href}>{l.label}</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		))
+	}
+	<!-- PLACEHOLDER: newsletter, disabled until a signup form exists (prompt/02-home-page.md) -->
+	<form class="k-footer__news" data-placeholder="newsletter" aria-describedby="newsletter-note" onsubmit="return false">
+		<p class="k-footer__title">Join Our Newsletter</p>
+		<p class="k-footer__note">Be the first to know about new releases.</p>
+		<div class="k-footer__news-row">
+			<Input label="Email address" type="email" placeholder="Email address" disabled class="k-footer__input" />
+			<IconButton icon="arrow-right" label="Subscribe" variant="solid" type="submit" disabled />
+		</div>
+		<p class="k-footer__note" id="newsletter-note">Newsletter coming soon.</p>
+	</form>
+</footer>

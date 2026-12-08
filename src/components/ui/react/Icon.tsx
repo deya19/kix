@@ -1,6 +1,6 @@
 import {
 	Search, User, ShoppingBag, Heart, Menu, LayoutGrid, ChevronLeft, ChevronRight, ChevronUp, ChevronDown,
-	Plus, Minus, X, SquarePen, Lock, Truck, ShieldCheck, RefreshCw, Gift, Star, Share, Bookmark, Eye, EyeOff,
+	Plus, Minus, X, SquarePen, Lock, Truck, ShieldCheck, RefreshCw, Gift, Star, Share, Bookmark, Eye, EyeOff, ArrowLeft, ArrowRight,
 	type LucideIcon,
 } from 'lucide-react';
 import { ICON_STROKE, type IconName } from '../icons';
@@ -11,6 +11,7 @@ const map: Record<IconName, LucideIcon> = {
 	plus: Plus, minus: Minus, close: X, customize: SquarePen, 'secure-bag': Lock,
 	truck: Truck, shield: ShieldCheck, refresh: RefreshCw, gift: Gift, star: Star,
 	share: Share, bookmark: Bookmark, eye: Eye, 'eye-off': EyeOff,
+	lock: Lock, 'arrow-left': ArrowLeft, 'arrow-right': ArrowRight,
 };
 
 export function Icon({ name, size = 'md', className }: { name: IconName; size?: 'md' | 'sm'; className?: string }) {

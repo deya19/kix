@@ -8,6 +8,7 @@ export const ICON_NAMES = [
 	'plus', 'minus', 'close', 'customize', 'secure-bag',
 	'truck', 'shield', 'refresh', 'gift', 'star',
 	'share', 'bookmark', 'eye', 'eye-off',
+	'lock', 'arrow-left', 'arrow-right',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

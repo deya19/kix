@@ -1,8 +1,86 @@
 ---
-import Hero from '../components/Hero.astro';
+/**
+ * Home (prompt/02-home-page.md). Store data comes from src/data/mock.ts, shaped like the kit's
+ * storefront DTOs: wiring Wix swaps these imports for fetchProducts / fetchCategories.
+ */
 import Layout from '../layouts/Layout.astro';
+import CategoryTile from '../components/ui/CategoryTile.astro';
+import NavBar from '../components/ui/NavBar.astro';
+import PerkTile from '../components/ui/PerkTile.astro';
+import ProductCard from '../components/ui/ProductCard.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import StageCarousel from '../components/site/StageCarousel.astro';
+import { bannerSlides, heroSlides, memberPerks, navLinks, routes, type StageSlide } from '../data/home';
+import { newArrivals, popular, productBySlug, sportCategories } from '../data/mock';
+import { toCardData } from '../data/product-card';
+
+const withProduct = (slides: StageSlide[]) =>
+	slides.flatMap((s) => {
+		const product = productBySlug(s.productSlug);
+		return product ? [{ ...s, product }] : [];
+	});
+const hero = withProduct(heroSlides);
+const banner = withProduct(bannerSlides);
 ---
 
-<Layout>
-	<Hero />
+<Layout
+	title="Kix | Sneakers built for what's next"
+	description="Shop Kix sneakers: new releases, lifestyle, running, basketball, skate and training shoes you can spin in 3D and make your own."
+	image={heroSlides[0].image}
+	canvas="white"
+>
+	<NavBar links={navLinks} variant="bar" />
+	<main class="home">
+		{hero.length > 0 && <StageCarousel slides={hero} variant="hero" label="New releases" class="home__bleed" />}
+
+		{sportCategories.length > 0 && (
+		<section class="home__section" aria-labelledby="h-categories">
+			<SectionHeader id="h-categories" title="Shop by Category" href={routes.shop} />
+			<ul class="home__categories">
+				{
+					sportCategories.map((c) => (
+						<li>
+							<CategoryTile name={c.name} href={routes.category(c.slug)} imageUrl={c.imageUrl} />
+						</li>
+					))
+				}
+			</ul>
+		</section>
+		)}
+
+		{newArrivals.length > 0 && (
+		<section class="home__section" aria-labelledby="h-new">
+			<SectionHeader id="h-new" title="New Arrivals" href={routes.category('new-arrivals')} />
+			<div class="home__grid home__grid--3">
+				{newArrivals.map((p) => <ProductCard product={toCardData(p)} layout="inline" aspect="wide" size="lg" />)}
+			</div>
+		</section>
+		)}
+
+		{banner.length > 0 && <StageCarousel slides={banner} variant="banner" label="Limited collection" class="home__bleed" />}
+
+		{popular.length > 0 && (
+		<section class="home__section" aria-labelledby="h-popular">
+			<SectionHeader id="h-popular" title="Popular Right Now" href={routes.category('popular')} />
+			<div class="home__grid home__grid--4">
+				{popular.map((p) => <ProductCard product={toCardData(p)} aspect="square" size="lg" />)}
+			</div>
+		</section>
+		)}
+
+		<section class="home__section home__section--perks" aria-labelledby="h-members">
+			<SectionHeader id="h-members" title="Members Get More" />
+			<ul class="home__perks">
+				{
+					memberPerks.map((perk) => (
+						<li>
+							<PerkTile icon={perk.icon} title={perk.title} text={perk.text} />
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</main>
+	<SiteFooter />
 </Layout>

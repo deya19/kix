@@ -1,0 +1,25 @@
+---
+/** A page section's title row: heading left, optional "View All" link right. */
+interface Props {
+	title: string;
+	href?: string;
+	linkLabel?: string;
+	/** id for the heading, so the section can be aria-labelledby it. */
+	id?: string;
+	class?: string;
+}
+
+const { title, href, linkLabel = 'View All', id, class: className } = Astro.props;
+---
+
+<div class:list={['k-section-head', className]}>
+	<h2 class="k-section-head__title" id={id}>{title}</h2>
+	{
+		href && (
+			<a class="k-section-head__link" href={href}>
+				{linkLabel}
+				<span class="sr-only"> {title}</span>
+			</a>
+		)
+	}
+</div>

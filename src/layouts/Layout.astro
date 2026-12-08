@@ -4,9 +4,16 @@ import '../styles/site.css';
 
 interface Props {
 	title?: string;
+	description?: string;
+	/** Social preview image, a path under public/ or an absolute URL. */
+	image?: string;
+	/** Page background: the warm default, or white (storefront pages). */
+	canvas?: 'warm' | 'white';
 }
 
-const { title = 'Kix' } = Astro.props;
+const { title = 'Kix', description, image, canvas = 'warm' } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const imageUrl = image ? new URL(image, url).href : undefined;
 ---
 
 <!doctype html>
@@ -17,8 +24,17 @@ const { title = 'Kix' } = Astro.props;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		{description && <meta name="description" content={description} />}
+		<link rel="canonical" href={url.href} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Kix" />
+		<meta property="og:title" content={title} />
+		{description && <meta property="og:description" content={description} />}
+		<meta property="og:url" content={url.href} />
+		{imageUrl && <meta property="og:image" content={imageUrl} />}
+		<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
 	</head>
-	<body>
+	<body class:list={[canvas === 'white' && 'k-canvas-white']}>
 		<slot />
 	</body>
 </html>

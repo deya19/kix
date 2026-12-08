@@ -13,6 +13,10 @@ import ThumbnailStrip from '../components/ui/ThumbnailStrip.astro';
 import Badge from '../components/ui/Badge.astro';
 import Icon from '../components/ui/Icon.astro';
 import SelectorsDemo from '../components/ui/react/SelectorsDemo';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import CategoryTile from '../components/ui/CategoryTile.astro';
+import PerkTile from '../components/ui/PerkTile.astro';
+import CarouselDots from '../components/ui/CarouselDots.astro';
 import {
 	brandColors, typeScale, navLinks, breadcrumb, sportChips, productCards,
 	thumbnails, swatches, sizes, badges, iconGrid,
@@ -158,5 +162,27 @@ const sizeOptions = sizes.map((s) => ({ value: s.label, label: s.label }));
 				</ul>
 			</section>
 		</div>
+
+		<!-- Storefront scale primitives, added for the home page (prompt/02-home-page.md). -->
+		<section class="k-panel" aria-labelledby="ds-storefront">
+			<h2 id="ds-storefront" class="k-panel__title">Storefront</h2>
+			<p class="k-panel__sub">Section header, category tile, perk tile, carousel controls, XL button, storefront cards</p>
+			<div class="ds-storefront">
+				<SectionHeader title="Shop by Category" href="#" class="ds-storefront__wide" />
+				<CategoryTile name="Lifestyle" href="#" imageUrl="/home/categories/lifestyle.webp" />
+				<CategoryTile name="No image" href="#" imageUrl="" />
+				<ProductCard product={{ name: 'Kix Court 1 Retro', href: '#', image: { src: '/home/kix-court-1-retro--team-red-white.webp', alt: 'Kix Court 1 Retro' }, price: '$229', addHref: '#' }} layout="inline" aspect="wide" size="lg" />
+				<ProductCard product={{ name: 'Kix Sandlot Suede', href: '#', image: { src: '/home/kix-sandlot-suede--wheat.webp', alt: 'Kix Sandlot Suede' }, price: '$119', addHref: '#' }} aspect="square" size="lg" />
+				<div class="ds-stack">
+					<Button size="xl">Shop Now</Button>
+					<div class="ds-inline">
+						<IconButton icon="arrow-left" label="Previous slide" variant="round" />
+						<IconButton icon="arrow-right" label="Next slide" variant="round" />
+					</div>
+					<CarouselDots count={4} />
+				</div>
+				<PerkTile icon="truck" title="Member Shipping Perks" text="Shipping benefits for members" class="ds-storefront__wide" />
+			</div>
+		</section>
 	</main>
 </Layout>
