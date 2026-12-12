@@ -6,13 +6,19 @@ import type { ProductCardData } from '../components/ui/ProductCard.astro';
 import type { ProductSummary } from '../wix/storefront/types';
 import { routes } from './home';
 
+function priceLabel(p: ProductSummary): string {
+	// Guard for hand-edited mock data: no price means no price line, never "undefined".
+	if (!p.price) return '';
+	if (p.fromPrice) return `From ${p.price}`;
+	return p.maxPrice && p.maxPrice !== p.price ? `${p.price} – ${p.maxPrice}` : p.price;
+}
+
 export function toCardData(p: ProductSummary): ProductCardData {
-	const range = p.price !== p.maxPrice;
 	return {
 		name: p.name,
 		href: routes.product(p.slug),
 		image: { src: p.imageUrl, alt: p.name },
-		price: p.fromPrice ? `From ${p.price}` : range ? `${p.price} – ${p.maxPrice}` : p.price,
+		price: priceLabel(p),
 		compareAtPrice: p.compareAtPrice ?? undefined,
 		badge: p.ribbon ? { label: p.ribbon, variant: 'new' } : undefined,
 		// Products with options are chosen on the product page (the kit's QuickAdd rule).
