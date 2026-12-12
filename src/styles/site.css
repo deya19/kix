@@ -94,3 +94,41 @@
 .ds-storefront { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; align-items: start; margin-top: 24px; }
 .ds-storefront__wide { grid-column: 1 / -1; }
 @media (max-width: 760px) { .ds-storefront { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ================= Auth pages (prompt/03-auth-pages.md): sizes and grids only ================= */
+.auth { display: grid; grid-template-columns: minmax(0, 788fr) minmax(0, 652fr); min-height: max(880px, calc(100svh - 96px)); }
+.auth__hero { padding: 88px 80px 0; }
+.auth-hero__copy { position: relative; z-index: 1; display: grid; gap: 28px; }
+.auth-hero__lead { max-width: 420px; }
+.auth-hero__photo { position: absolute; left: 0; bottom: -8%; height: auto; aspect-ratio: 1; }
+.auth__side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 64px 48px; }
+.auth-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.auth-form__fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.auth-form__fields--labelled { gap: 28px; }
+.auth-form__names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.auth-form__row { display: flex; justify-content: flex-end; margin-top: -4px; }
+
+@media (max-width: 1100px) {
+  .auth__hero { padding: 64px 48px 0; }
+  .auth__side { padding: 48px 32px; }
+}
+
+@media (max-width: 900px) {
+  .auth { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .auth__hero { padding: 40px 24px 0; }
+  .auth-hero__copy { gap: 16px; }
+  .auth-hero__photo { position: static; width: calc(100% + 48px); max-width: none; margin-inline: -24px; height: 320px; aspect-ratio: auto; object-position: center 30%; }
+  .auth__side { justify-content: flex-start; padding: 24px 16px 48px; }
+}
+
+@media (max-width: 640px) {
+  .auth__hero { padding: 32px 20px 0; }
+  .auth-hero__photo { width: calc(100% + 40px); margin-inline: -20px; height: 280px; }
+  .auth-form { gap: 22px; }
+  .auth-form__fields, .auth-form__fields--labelled { gap: 20px; }
+  .auth-form__names { gap: 12px; }
+}
+
+/* Design-system sheet: forms panel (plan 03) */
+.ds-forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; margin-top: 24px; }
+@media (max-width: 1100px) { .ds-forms { grid-template-columns: minmax(0, 1fr); } }

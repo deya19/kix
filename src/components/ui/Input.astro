@@ -6,25 +6,40 @@ import type { IconName } from './icons';
 type Props = {
 	label: string;
 	icon?: IconName;
+	/** lg: the auth forms' tall field. */
+	size?: 'md' | 'lg';
+	/** Show the label above the field (otherwise it is read by screen readers only). */
+	labelVisible?: boolean;
+	/** Server-rendered error; auth-form.ts sets it live through the same element. */
+	error?: string;
 	class?: string;
-} & Omit<HTMLAttributes<'input'>, 'class'>;
+} & Omit<HTMLAttributes<'input'>, 'class' | 'size'>;
 
-const { label, icon, type = 'text', class: className, ...rest } = Astro.props;
+const { label, icon, type = 'text', size = 'md', labelVisible = false, error, class: className, id: idProp, ...rest } = Astro.props;
 const isPassword = type === 'password';
+const id = idProp ?? `k-in-${rest.name ?? Math.random().toString(36).slice(2, 8)}`;
+const errorId = `${id}-error`;
 ---
 
-<label class:list={['k-field', className]} data-k-field>
-	{icon && <Icon name={icon} class="k-field__icon" />}
-	<span class="sr-only">{label}</span>
-	<input type={type} {...rest} />
-	{
-		isPassword && (
-			<button type="button" class="k-field__toggle" aria-label="Show password" aria-pressed="false" data-k-password-toggle>
-				<Icon name="eye" />
-			</button>
-		)
-	}
-</label>
+<div class:list={['k-input', className]} data-k-input>
+	<label for={id} class:list={['k-input__label', !labelVisible && 'sr-only']}>{label}</label>
+	<div class:list={['k-field', size === 'lg' && 'k-field--lg']} data-k-field>
+		{icon && <Icon name={icon} class="k-field__icon" />}
+		<input id={id} type={type} aria-invalid={error ? 'true' : undefined} aria-describedby={errorId} {...rest} />
+		{
+			isPassword && (
+				<button type="button" class="k-field__toggle" aria-label="Show password" aria-pressed="false" aria-controls={id} data-k-password-toggle>
+					<Icon name="eye" class="k-field__eye" />
+					<Icon name="eye-off" class="k-field__eye-off" />
+				</button>
+			)
+		}
+	</div>
+	<p id={errorId} class="k-input__error" hidden={!error}>
+		<Icon name="alert" size="sm" />
+		<span data-k-error-text>{error}</span>
+	</p>
+</div>
 
 <script>
 	document.querySelectorAll<HTMLButtonElement>('[data-k-password-toggle]').forEach((btn) => {
@@ -36,6 +51,15 @@ const isPassword = type === 'password';
 			input.type = show ? 'text' : 'password';
 			btn.setAttribute('aria-pressed', String(show));
 			btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+		});
+	});
+	// The field box is wider than its input: a click on its padding focuses the input.
+	document.querySelectorAll<HTMLElement>('[data-k-field]').forEach((field) => {
+		field.addEventListener('mousedown', (e) => {
+			const input = field.querySelector('input');
+			if (!input || e.target !== field) return;
+			e.preventDefault();
+			input.focus();
 		});
 	});
 </script>

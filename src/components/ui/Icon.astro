@@ -2,6 +2,7 @@
 import {
 	Search, User, ShoppingBag, Heart, Menu, LayoutGrid, ChevronLeft, ChevronRight, ChevronUp, ChevronDown,
 	Plus, Minus, X, SquarePen, Lock, Truck, ShieldCheck, RefreshCw, Gift, Star, Share, Bookmark, Eye, EyeOff, ArrowLeft, ArrowRight,
+	Check, CircleAlert, LoaderCircle,
 } from '@lucide/astro';
 import { ICON_STROKE, type IconName } from './icons';
 
@@ -19,6 +20,7 @@ const map = {
 	truck: Truck, shield: ShieldCheck, refresh: RefreshCw, gift: Gift, star: Star,
 	share: Share, bookmark: Bookmark, eye: Eye, 'eye-off': EyeOff,
 	lock: Lock, 'arrow-left': ArrowLeft, 'arrow-right': ArrowRight,
+	check: Check, alert: CircleAlert, loader: LoaderCircle,
 } satisfies Record<IconName, unknown>;
 
 const { name, size = 'md', class: className, label } = Astro.props;

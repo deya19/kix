@@ -110,4 +110,9 @@ export const routes = {
 	product: (slug: string) => `/products/${slug}`,
 	category: (slug: string) => `/category/${slug}`,
 	shop: '/shop',
+	login: '/login',
+	signup: '/signup',
+	forgotPassword: '/forgot-password',
+	terms: '/terms',
+	privacy: '/privacy',
 };

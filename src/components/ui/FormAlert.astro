@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+	/** Server-rendered message. Without one the alert starts hidden; auth-form.ts fills it live. */
+	message?: string;
+	class?: string;
+}
+
+const { message, class: className } = Astro.props;
+---
+
+<div class:list={['k-alert', className]} role="alert" hidden={!message} data-k-alert>
+	<Icon name="alert" />
+	<p data-k-alert-text>{message}</p>
+</div>

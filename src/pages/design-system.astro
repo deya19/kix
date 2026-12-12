@@ -17,6 +17,10 @@ import SectionHeader from '../components/ui/SectionHeader.astro';
 import CategoryTile from '../components/ui/CategoryTile.astro';
 import PerkTile from '../components/ui/PerkTile.astro';
 import CarouselDots from '../components/ui/CarouselDots.astro';
+import Checkbox from '../components/ui/Checkbox.astro';
+import Divider from '../components/ui/Divider.astro';
+import FormAlert from '../components/ui/FormAlert.astro';
+import AuthCard from '../components/ui/AuthCard.astro';
 import {
 	brandColors, typeScale, navLinks, breadcrumb, sportChips, productCards,
 	thumbnails, swatches, sizes, badges, iconGrid,
@@ -182,6 +186,36 @@ const sizeOptions = sizes.map((s) => ({ value: s.label, label: s.label }));
 					<CarouselDots count={4} />
 				</div>
 				<PerkTile icon="truck" title="Member Shipping Perks" text="Shipping benefits for members" class="ds-storefront__wide" />
+			</div>
+		</section>
+
+		<!-- Form primitives, added for sign in and create account (prompt/03-auth-pages.md). -->
+		<section class="k-panel" aria-labelledby="ds-forms">
+			<h2 id="ds-forms" class="k-panel__title">Forms</h2>
+			<p class="k-panel__sub">Labelled and error fields, checkbox, divider, form alert, auth buttons, auth card</p>
+			<div class="ds-forms">
+				<div class="ds-stack">
+					<Input label="Email" labelVisible size="lg" type="email" placeholder="Enter your email" id="ds-f-email" />
+					<Input label="Email" labelVisible size="lg" type="email" value="bad@" error="Enter a valid email" id="ds-f-email-err" />
+					<Input label="Password" size="lg" type="password" placeholder="Password" id="ds-f-pass" />
+					<Checkbox id="ds-f-check">I agree to the <a href="#">Terms of Service</a></Checkbox>
+					<Checkbox id="ds-f-check-on" checked>Checked</Checkbox>
+					<Checkbox id="ds-f-check-err" error="Agree to the terms to continue">With error</Checkbox>
+				</div>
+				<div class="ds-stack">
+					<Button size="auth" caps block>Sign in</Button>
+					<Button size="auth" caps block loading loadingLabel="Signing in…">Sign in</Button>
+					<Divider />
+					<Button variant="secondary" size="auth" block>
+						<img slot="leading" class="k-btn__mark" src="/brand/google-g.svg" alt="" width="30" height="30" />
+						Continue with Google
+					</Button>
+					<Button variant="secondary" size="auth" block loading loadingLabel="Connecting…">Continue with Google</Button>
+					<FormAlert message="That email and password don't match." />
+				</div>
+				<AuthCard title="Sign in" titleId="ds-auth-card">
+					<p class="k-small">Card content goes here.</p>
+				</AuthCard>
 			</div>
 		</section>
 	</main>
