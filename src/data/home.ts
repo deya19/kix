@@ -113,6 +113,15 @@ export const routes = {
 	login: '/login',
 	signup: '/signup',
 	forgotPassword: '/forgot-password',
+	account: '/account',
+	/** Sign in with Google through @wix/astro's login route; returnTo is a same-site path. */
+	google: (returnTo = '/account') => `/api/auth/login?idp=google&returnToUrl=${encodeURIComponent(returnTo)}`,
 	terms: '/terms',
 	privacy: '/privacy',
 };
+
+/** A same-site `?returnTo=` path from a request URL, else the account page (never another origin). */
+export function safeReturnTo(url: URL): string {
+	const value = url.searchParams.get('returnTo');
+	return value && value.startsWith('/') && !value.startsWith('//') ? value : routes.account;
+}

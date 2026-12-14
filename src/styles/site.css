@@ -100,7 +100,7 @@
 .auth__hero { padding: 88px 80px 0; }
 .auth-hero__copy { position: relative; z-index: 1; display: grid; gap: 28px; }
 .auth-hero__lead { max-width: 420px; }
-.auth-hero__photo { position: absolute; left: 0; bottom: -8%; height: auto; aspect-ratio: 1; }
+.auth-hero__photo { position: absolute; left: 50%; translate: -50% 0; bottom: -8%; width: min(100%, 760px); height: auto; aspect-ratio: 1; }
 .auth__side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 64px 48px; }
 .auth-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
 .auth-form__fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -117,7 +117,7 @@
   .auth { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .auth__hero { padding: 40px 24px 0; }
   .auth-hero__copy { gap: 16px; }
-  .auth-hero__photo { position: static; width: calc(100% + 48px); max-width: none; margin-inline: -24px; height: 320px; aspect-ratio: auto; object-position: center 30%; }
+  .auth-hero__photo { position: static; translate: none; width: calc(100% + 48px); max-width: none; margin-inline: -24px; height: 320px; aspect-ratio: auto; object-position: center 30%; }
   .auth__side { justify-content: flex-start; padding: 24px 16px 48px; }
 }
 
@@ -132,3 +132,19 @@
 /* Design-system sheet: forms panel (plan 03) */
 .ds-forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; margin-top: 24px; }
 @media (max-width: 1100px) { .ds-forms { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Account (prompt/04-members.md) ---------- */
+.account { width: 100%; max-width: calc(var(--width-auth-card) * 1.5); margin-inline: auto; padding: 48px 24px 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.account__title { margin-bottom: 8px; }
+.account__card { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.account__form { justify-items: start; }
+.account__form > .auth-form__names { width: 100%; }
+.account__lines { display: grid; gap: 10px; flex: 1; }
+.account__line { display: block; height: 16px; width: 60%; }
+.account__line--lg { height: 24px; width: 40%; }
+.account__signout { justify-self: start; }
+@media (max-width: 640px) {
+  .account { padding: 24px 16px 64px; gap: 16px; }
+  .account__form .auth-form__names { grid-template-columns: minmax(0, 1fr); }
+  .account__form .k-btn, .account__signout, .account__signout .k-btn { width: 100%; }
+}

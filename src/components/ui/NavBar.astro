@@ -30,7 +30,7 @@ const { links, current, variant = 'boxed', class: className } = Astro.props;
 	</nav>
 	<div class="k-nav__actions">
 		<IconButton icon="bag" label="Bag" variant="ghost" href="/cart" />
-		<IconButton icon="user" label="Account" variant="ghost" href="/account" />
+		<slot name="account"><IconButton icon="user" label="Account" variant="ghost" href="/account" /></slot>
 		<IconButton icon="menu" label="Menu" variant="ghost" class="k-nav__menu" />
 	</div>
 </header>

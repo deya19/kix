@@ -4,13 +4,16 @@ import Icon from './Icon.astro';
 interface Props {
 	/** Server-rendered message. Without one the alert starts hidden; auth-form.ts fills it live. */
 	message?: string;
+	/** error (default) or success. Scripts switch it with the k-alert--success class. */
+	tone?: 'error' | 'success';
 	class?: string;
 }
 
-const { message, class: className } = Astro.props;
+const { message, tone = 'error', class: className } = Astro.props;
 ---
 
-<div class:list={['k-alert', className]} role="alert" hidden={!message} data-k-alert>
-	<Icon name="alert" />
+<div class:list={['k-alert', tone === 'success' && 'k-alert--success', className]} role="alert" hidden={!message} data-k-alert>
+	<Icon name="alert" class="k-alert__icon k-alert__icon--error" />
+	<Icon name="check" class="k-alert__icon k-alert__icon--success" />
 	<p data-k-alert-text>{message}</p>
 </div>

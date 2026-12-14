@@ -5,6 +5,7 @@
  */
 import Layout from '../layouts/Layout.astro';
 import CategoryTile from '../components/ui/CategoryTile.astro';
+import AccountMenu from '../components/site/AccountMenu.astro';
 import NavBar from '../components/ui/NavBar.astro';
 import PerkTile from '../components/ui/PerkTile.astro';
 import ProductCard from '../components/ui/ProductCard.astro';
@@ -30,7 +31,7 @@ const banner = withProduct(bannerSlides);
 	image={heroSlides[0].image}
 	canvas="white"
 >
-	<NavBar links={navLinks} variant="bar" />
+	<NavBar links={navLinks} variant="bar"><AccountMenu slot="account" /></NavBar>
 	<main class="home">
 		{hero.length > 0 && <StageCarousel slides={hero} variant="hero" label="New releases" class="home__bleed" />}
 

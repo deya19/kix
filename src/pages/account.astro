@@ -1,9 +1,167 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
-import AccountPage from "../components/members/AccountPage";
+/**
+ * Account (prompt/04-members.md): the signed-in member's profile, their name, and sign out.
+ * Rendered as a skeleton; the kit's member store fills it in the browser. Visitors go to sign in.
+ */
+import Layout from '../layouts/Layout.astro';
+import NavBar from '../components/ui/NavBar.astro';
+import AccountMenu from '../components/site/AccountMenu.astro';
+import Button from '../components/ui/Button.astro';
+import FormAlert from '../components/ui/FormAlert.astro';
+import Input from '../components/ui/Input.astro';
+import { navLinks } from '../data/home';
 ---
 
-<SiteLayout>
-  <h1 class="mb-8 text-2xl font-semibold tracking-tight">My account</h1>
-  <AccountPage client:only="react" />
-</SiteLayout>
+<Layout title="Your account | Kix" description="Your Kix account.">
+	<Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
+	<NavBar links={navLinks} variant="bar"><AccountMenu slot="account" /></NavBar>
+	<main class="account" data-account aria-busy="true">
+		<h1 class="k-auth-card__title account__title">Your account</h1>
+
+		<section class="k-auth-card account__card" aria-label="Profile">
+			<div class="k-profile" data-account-loading>
+				<span class="k-profile__avatar k-skeleton" aria-hidden="true"></span>
+				<div class="account__lines">
+					<span class="k-skeleton account__line account__line--lg"></span>
+					<span class="k-skeleton account__line"></span>
+				</div>
+				<span class="sr-only">Loading your account…</span>
+			</div>
+			<div class="k-profile" data-account-profile hidden>
+				<span class="k-profile__avatar" aria-hidden="true" data-account-initial></span>
+				<div>
+					<p class="k-profile__name" data-account-name></p>
+					<p class="k-profile__meta" data-account-email></p>
+					<p class="k-profile__meta" data-account-since></p>
+				</div>
+			</div>
+			<p class="k-auth-note" data-account-missing hidden>Profile details aren't available yet.</p>
+		</section>
+
+		<section class="k-auth-card account__card" aria-labelledby="name-title" data-account-name-section hidden>
+			<h2 id="name-title" class="k-section-title">Your name</h2>
+			<form class="auth-form account__form" data-account-name-form novalidate>
+				<div class="auth-form__names">
+					<Input label="First name" labelVisible size="lg" name="firstName" autocomplete="given-name" maxlength="100" />
+					<Input label="Last name" labelVisible size="lg" name="lastName" autocomplete="family-name" maxlength="100" />
+				</div>
+				<FormAlert />
+				<Button type="submit" size="auth" caps loadingLabel="Saving…">Save</Button>
+			</form>
+		</section>
+
+		<form method="post" action="/api/auth/logout?returnToUrl=/" class="account__signout" data-account-signout hidden>
+			<Button type="submit" variant="secondary" size="auth" caps>Sign out</Button>
+		</form>
+	</main>
+</Layout>
+
+<script>
+	import { getMemberState, refreshMember, subscribeMember } from '../wix/members/member-store';
+	import { updateMyName } from '../wix/members/profile';
+	import { PENDING_NAME_KEY } from '../scripts/auth-client';
+	import { alertFor, setBusy } from '../scripts/form-ui';
+	import type { CurrentMember } from '../wix/members/types';
+
+	const root = document.querySelector<HTMLElement>('[data-account]')!;
+	const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+	const loading = $('[data-account-loading]');
+	const profile = $('[data-account-profile]');
+	const missing = $('[data-account-missing]');
+	const nameSection = $('[data-account-name-section]');
+	const signout = $('[data-account-signout]');
+	const form = $<HTMLFormElement>('[data-account-name-form]');
+	const first = form.querySelector<HTMLInputElement>('[name="firstName"]')!;
+	const last = form.querySelector<HTMLInputElement>('[name="lastName"]')!;
+	const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+	const alert = alertFor(form);
+
+	const since = (iso: string) => {
+		if (!iso) return '';
+		const d = new Date(`${iso}T00:00:00`);
+		return Number.isNaN(d.getTime()) ? '' : `Member since ${d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`;
+	};
+
+	let filled = false;
+	function render(member: CurrentMember | null) {
+		loading.hidden = true;
+		root.removeAttribute('aria-busy');
+		signout.hidden = false;
+		profile.hidden = !member;
+		missing.hidden = !!member;
+		nameSection.hidden = !member;
+		if (!member) return;
+		$('[data-account-initial]').textContent = (member.displayName || 'M').charAt(0).toUpperCase();
+		$('[data-account-name]').textContent = member.displayName;
+		$('[data-account-email]').textContent = member.loginEmail;
+		const sinceText = since(member.memberSince);
+		const sinceEl = $('[data-account-since]');
+		sinceEl.textContent = sinceText;
+		sinceEl.hidden = !sinceText;
+		if (!filled) {
+			first.value = member.firstName;
+			last.value = member.lastName;
+			filled = true;
+		}
+	}
+
+	/** Names typed at signup, saved once the new member first lands here. */
+	async function savePendingName(member: CurrentMember) {
+		let pending: { firstName?: string; lastName?: string } | null = null;
+		try {
+			pending = JSON.parse(sessionStorage.getItem(PENDING_NAME_KEY) ?? 'null');
+		} catch {
+			pending = null;
+		}
+		sessionStorage.removeItem(PENDING_NAME_KEY);
+		if (!pending || member.firstName || member.lastName) return;
+		const firstName = (pending.firstName ?? '').trim();
+		const lastName = (pending.lastName ?? '').trim();
+		if (!firstName && !lastName) return;
+		try {
+			await updateMyName(member.id, firstName, lastName);
+			filled = false;
+			await refreshMember();
+		} catch (e) {
+			console.error('Saving the signup name failed', e);
+			first.value = firstName;
+			last.value = lastName;
+			filled = true;
+			alert.show({ text: "We couldn't save your name. Check it and press Save." });
+		}
+	}
+
+	let pendingChecked = false;
+	subscribeMember((s) => {
+		if (s.loading) return;
+		if (!s.loggedIn) {
+			location.replace('/login?returnTo=%2Faccount');
+			return;
+		}
+		render(s.member);
+		if (s.member && !pendingChecked) {
+			pendingChecked = true;
+			void savePendingName(s.member);
+		}
+	});
+
+	form.addEventListener('input', () => alert.clear());
+	form.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		const member = getMemberState().member;
+		if (!member) return;
+		alert.clear();
+		setBusy(form, true, submit);
+		try {
+			await updateMyName(member.id, first.value.trim(), last.value.trim());
+			filled = false;
+			await refreshMember();
+			alert.show({ text: 'Saved.', tone: 'success' });
+		} catch (err) {
+			console.error('Saving the name failed', err);
+			alert.show({ text: "We couldn't save your name. Try again." });
+		} finally {
+			setBusy(form, false, submit);
+		}
+	});
+</script>

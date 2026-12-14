@@ -84,10 +84,10 @@ Shoppers create a Kix account and sign in on our own `/login` and `/signup` page
 
 - [x] 1. `deploy.mjs members --stack astro`, then one `install.mjs` (check: `git status` lists only new kit files plus the `package.json` and lock changes; `npm run check` passes).
 - [x] 2. Install Members Area: `seed-members.mjs` (check: `read-site.mjs` reports `installed: true`).
-- [ ] 3. `auth-client.ts`, `recovery.ts`, `profile.ts` and `recaptcha.ts`; swap `auth-form.ts` onto them, add the outcome table, delete the stub (check: wrong password on `/login` shows "don't match"; a new signup reaches Wix's callback or the verification step).
-- [ ] 4. Verification step, `FormAlert` tone, the "already signed in" state, Google link (check: signup with an email that's already a contact shows the code step; a code from the inbox signs in).
-- [ ] 5. `/forgot-password` and the `?reset=1` notice (check: the reset email arrives; the link opens Wix's reset page — requires the Wix site published once).
-- [ ] 6. `AccountMenu` in `NavBar`; `/account` with the profile, name form and sign out; pending-name save (check: after signup the header shows the initial and `/account` shows the typed name; Sign out returns to `/` as a visitor).
+- [x] 3. `auth-client.ts`, `recovery.ts`, `profile.ts` and `recaptcha.ts`; swap `auth-form.ts` onto them, add the outcome table, delete the stub (check: wrong password on `/login` shows "don't match"; a new signup reaches Wix's callback or the verification step).
+- [x] 4. Verification step, `FormAlert` tone, the "already signed in" state, Google link (check: signup with an email that's already a contact shows the code step; a code from the inbox signs in).
+- [x] 5. `/forgot-password` and the `?reset=1` notice (check: the reset email arrives; the link opens Wix's reset page — requires the Wix site published once).
+- [x] 6. `AccountMenu` in `NavBar`; `/account` with the profile, name form and sign out; pending-name save (check: after signup the header shows the initial and `/account` shows the typed name; Sign out returns to `/` as a visitor).
 - [ ] 7. Add the new states to `/design-system` (alert tone, account menu states). Screenshots at 1440 and 390 of: login, signup, the code step, forgot password, account, the open menu.
 - [ ] 8. `npm run check`, `npm run build`, hex grep, a grep showing no `auth-stub` or `authDemo` remains; commit each step.
 

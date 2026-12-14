@@ -1,8 +1,12 @@
 ---
 /**
- * Create account (prompt/03-auth-pages.md). Not connected to Wix yet: the form runs against src/scripts/auth-stub.ts.
+ * Create account (prompt/03-auth-pages.md, wired in prompt/04-members.md): Wix Members through
+ * @wix/astro's /api/auth/signup with an invisible reCAPTCHA token. Names are saved on /account after
+ * the session starts, because the signup route takes email and password only.
  */
 import AuthLayout from '../components/site/AuthLayout.astro';
+import SignedInNotice from '../components/site/SignedInNotice.astro';
+import VerifyEmailStep from '../components/site/VerifyEmailStep.astro';
 import AuthCard from '../components/ui/AuthCard.astro';
 import Button from '../components/ui/Button.astro';
 import Checkbox from '../components/ui/Checkbox.astro';
@@ -10,7 +14,10 @@ import Divider from '../components/ui/Divider.astro';
 import FormAlert from '../components/ui/FormAlert.astro';
 import Input from '../components/ui/Input.astro';
 import { signUpHero } from '../data/auth';
-import { routes } from '../data/home';
+import { routes, safeReturnTo } from '../data/home';
+
+const returnTo = safeReturnTo(Astro.url);
+const loginHref = returnTo === routes.account ? routes.login : `${routes.login}?returnTo=${encodeURIComponent(returnTo)}`;
 ---
 
 <AuthLayout title="Create account | Kix" description="Create a Kix account." hero={signUpHero}>
@@ -47,13 +54,16 @@ import { routes } from '../data/home';
 			<FormAlert />
 			<Button type="submit" size="auth" caps block loadingLabel="Creating account…">Create account</Button>
 			<Divider />
-			<Button variant="secondary" size="auth" block loadingLabel="Connecting…" data-auth-google>
+			<Button href={routes.google(returnTo)} variant="secondary" size="auth" block loadingLabel="Connecting…" data-auth-google>
 				<img slot="leading" class="k-btn__mark" src="/brand/google-g.svg" alt="" width="30" height="30" />
 				Continue with Google
 			</Button>
+			<p class="k-auth-legal">Protected by reCAPTCHA. Google's <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms</a> apply.</p>
 		</form>
+		<VerifyEmailStep />
+		<SignedInNotice />
 	</AuthCard>
-	<p class="k-auth-switch">Already a member? <a href={routes.login}>Sign in</a></p>
+	<p class="k-auth-switch">Already a member? <a href={loginHref}>Sign in</a></p>
 </AuthLayout>
 
 <script>
