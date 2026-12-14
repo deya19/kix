@@ -192,7 +192,7 @@ const sizeOptions = sizes.map((s) => ({ value: s.label, label: s.label }));
 		<!-- Form primitives, added for sign in and create account (prompt/03-auth-pages.md). -->
 		<section class="k-panel" aria-labelledby="ds-forms">
 			<h2 id="ds-forms" class="k-panel__title">Forms</h2>
-			<p class="k-panel__sub">Labelled and error fields, checkbox, divider, form alert, auth buttons, auth card</p>
+			<p class="k-panel__sub">Labelled and error fields, checkbox, divider, form alerts (error, success), auth buttons, auth card, account menu</p>
 			<div class="ds-forms">
 				<div class="ds-stack">
 					<Input label="Email" labelVisible size="lg" type="email" placeholder="Enter your email" id="ds-f-email" />
@@ -212,10 +212,29 @@ const sizeOptions = sizes.map((s) => ({ value: s.label, label: s.label }));
 					</Button>
 					<Button variant="secondary" size="auth" block loading loadingLabel="Connecting…">Continue with Google</Button>
 					<FormAlert message="That email and password don't match." />
+					<FormAlert tone="success" message="Password updated. Sign in with your new password." />
 				</div>
 				<AuthCard title="Sign in" titleId="ds-auth-card">
 					<p class="k-small">Card content goes here.</p>
 				</AuthCard>
+				<div class="ds-stack">
+					<p class="k-small">Account menu: loading, visitor, member (open)</p>
+					<div class="ds-account-row">
+						<span class="k-icon-btn k-icon-btn--ghost k-account__signin" aria-busy="true"><Icon name="user" /></span>
+						<span class="k-icon-btn k-icon-btn--ghost"><Icon name="user" /></span>
+						<div class="k-account">
+							<span class="k-account__trigger" aria-expanded="true"><span class="k-account__initial">A</span></span>
+							<div class="k-account__panel">
+								<p class="k-account__name">Alex Rivera</p>
+								<p class="k-account__email">alex@example.com</p>
+								<ul class="k-account__links">
+									<li><span class="k-account__item"><Icon name="user" size="sm" />Account</span></li>
+									<li><span class="k-account__item"><Icon name="arrow-right" size="sm" />Sign out</span></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</section>
 	</main>

@@ -1,6 +1,6 @@
 # 04 · Wix Members: sign in, create account, account menu, account page
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -88,8 +88,8 @@ Shoppers create a Kix account and sign in on our own `/login` and `/signup` page
 - [x] 4. Verification step, `FormAlert` tone, the "already signed in" state, Google link (check: signup with an email that's already a contact shows the code step; a code from the inbox signs in).
 - [x] 5. `/forgot-password` and the `?reset=1` notice (check: the reset email arrives; the link opens Wix's reset page — requires the Wix site published once).
 - [x] 6. `AccountMenu` in `NavBar`; `/account` with the profile, name form and sign out; pending-name save (check: after signup the header shows the initial and `/account` shows the typed name; Sign out returns to `/` as a visitor).
-- [ ] 7. Add the new states to `/design-system` (alert tone, account menu states). Screenshots at 1440 and 390 of: login, signup, the code step, forgot password, account, the open menu.
-- [ ] 8. `npm run check`, `npm run build`, hex grep, a grep showing no `auth-stub` or `authDemo` remains; commit each step.
+- [x] 7. Add the new states to `/design-system` (alert tone, account menu states). Screenshots at 1440 and 390 of: login, signup, the code step, forgot password, account, the open menu.
+- [x] 8. `npm run check`, `npm run build`, hex grep, a grep showing no `auth-stub` or `authDemo` remains; commit each step.
 
 ## Files
 
@@ -130,4 +130,16 @@ Shoppers create a Kix account and sign in on our own `/login` and `/signup` page
 
 ## Result
 
-Filled at close-out.
+Built as planned on `@wix/astro` 2.75.5's `/api/auth/*` routes and the kit's member store. Commits: `1f4c233` (kit, steps 1–2), `e05da29` (steps 3–6), plus the close-out commit (step 7–8).
+
+**Differed from the plan**
+- Shared FormAlert/busy helpers moved to `src/scripts/form-ui.ts` so `/account` reuses them without loading `auth-form.ts`.
+- The kit's `/account` (React `AccountPage` on `SiteLayout`) was replaced by our Astro page with a plain script on the member store; the kit's members components stay unused on disk.
+- Checks for steps 4–6 that need a real member (signup, code, Google, name save, sign out) were not run by the agent: creating a member sends credentials to Wix's live service. The user runs them (see the report).
+
+**Verified here**: wrong password returns Wix's `invalidCredentials` with our copy; forgot password with an `example.com` address shows the success alert; a visitor on `/account` lands on `/login?returnTo=%2Faccount`; screenshots at 1440 and 390 of every state (member states forced in the DOM with network reads held); check and build pass; no stub left; no secret in `dist/client`.
+
+**Lessons**
+- The kit playbook's `/api/auth/reset-password` route doesn't exist in any `@wix/astro` version; forgot password is Send Recovery Email, and its hosted reset page needs the Wix site published once.
+- The kit's `register()` can't carry a reCAPTCHA token; a sibling `signup.ts` posts to `/api/auth/signup` with the token top-level.
+- `hidden` loses to a component's `display` rule: containers that toggle children set `> [hidden] { display: none }`.
