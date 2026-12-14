@@ -139,7 +139,10 @@ Built as planned on `@wix/astro` 2.75.5's `/api/auth/*` routes and the kit's mem
 
 **Verified here**: wrong password returns Wix's `invalidCredentials` with our copy; forgot password with an `example.com` address shows the success alert; a visitor on `/account` lands on `/login?returnTo=%2Faccount`; screenshots at 1440 and 390 of every state (member states forced in the DOM with network reads held); check and build pass; no stub left; no secret in `dist/client`.
 
+**Fix after close-out (2026-12-14):** the user's first real signup failed with "We couldn't confirm you're human". This site's signup ignores the invisible token (real or fake → `missingCaptchaToken`, -19971) and checks only the visible one (fake → `invalidCaptchaToken`). With the user's approval the form now shows Wix's visible "I'm not a robot" box (key `6Ld0J8IcAAAAANyrnxzrRlX1xrrdXsOmsepUYosy`, explicit render) and posts `recaptchaToken`; an unticked box is caught before any request. The attribution line and hidden badge went with the invisible check.
+
 **Lessons**
 - The kit playbook's `/api/auth/reset-password` route doesn't exist in any `@wix/astro` version; forgot password is Send Recovery Email, and its hosted reset page needs the Wix site published once.
+- Probe which reCAPTCHA a site checks before choosing one: send a fake `invisibleRecaptchaToken` and a fake `recaptchaToken`; the one answered `invalidCaptchaToken` is the one Wix reads.
 - The kit's `register()` can't carry a reCAPTCHA token; a sibling `signup.ts` posts to `/api/auth/signup` with the token top-level.
 - `hidden` loses to a component's `display` rule: containers that toggle children set `> [hidden] { display: none }`.

@@ -1,15 +1,19 @@
 /**
- * Invisible reCAPTCHA for signup (prompt/04-members.md).
+ * Visible reCAPTCHA ("I'm not a robot") for signup (prompt/04-members.md).
+ * This site's signup rejects the invisible token as missing (-19971) and checks the visible one
+ * (probed 2026-12-14), so the form shows Wix's visible widget and sends its token as `recaptchaToken`.
  * docs: https://dev.wix.com/docs/go-headless/authentication/members/custom-login-page/re-captcha/add-re-captcha-to-a-custom-login-page-rest
- *   "Use a Wix site key, not your own" — invisible: 6LdoPaUfAAAAAJphvHoUoOob7mx0KDlXyXlgrx5v —
- *   and "load the enterprise reCAPTCHA script". Public by design; not a secret.
+ *   "Use a Wix site key, not your own" and "load the enterprise reCAPTCHA script".
+ *   Wix's visible key (also in @wix/sdk's OAuthStrategy as captchaVisibleSiteKey). Public, not a secret.
  */
-const SITE_KEY = '6LdoPaUfAAAAAJphvHoUoOob7mx0KDlXyXlgrx5v';
-const SRC = `https://www.google.com/recaptcha/enterprise.js?render=${SITE_KEY}`;
+const SITE_KEY = '6Ld0J8IcAAAAANyrnxzrRlX1xrrdXsOmsepUYosy';
+const SRC = 'https://www.google.com/recaptcha/enterprise.js?render=explicit';
 
 interface Enterprise {
 	ready(cb: () => void): void;
-	execute(key: string, opts: { action: string }): Promise<string>;
+	render(el: HTMLElement, opts: { sitekey: string; callback?: () => void; 'expired-callback'?: () => void }): number;
+	getResponse(id: number): string;
+	reset(id: number): void;
 }
 declare global {
 	interface Window {
@@ -38,13 +42,27 @@ function load(): Promise<Enterprise> {
 	return loading;
 }
 
-/** Start loading early (on page load), so the first submit doesn't wait for the script. */
-export function preloadRecaptcha(): void {
-	load().catch(() => {});
+export interface Recaptcha {
+	/** The ticked box's token, '' when not ticked or expired; throws when the widget never loaded. */
+	token(): Promise<string>;
+	/** Tokens are single-use: clear the box after every attempt. */
+	reset(): void;
 }
 
-/** A fresh token for one signup attempt. Tokens are single-use: call again on every retry. */
-export async function recaptchaToken(action = 'signup'): Promise<string> {
-	const e = await load();
-	return e.execute(SITE_KEY, { action });
+/** Render the widget into `el` now; `onChange` fires when it's ticked or expires. */
+export function mountRecaptcha(el: HTMLElement, onChange: () => void = () => {}): Recaptcha {
+	const widget = load().then((e) => ({
+		e,
+		id: e.render(el, { sitekey: SITE_KEY, callback: onChange, 'expired-callback': onChange }),
+	}));
+	widget.catch(() => {});
+	return {
+		async token() {
+			const { e, id } = await widget;
+			return e.getResponse(id);
+		},
+		reset() {
+			widget.then(({ e, id }) => e.reset(id)).catch(() => {});
+		},
+	};
 }

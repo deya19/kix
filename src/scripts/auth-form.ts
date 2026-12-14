@@ -5,7 +5,7 @@
  * attributes (required, type="email", minlength) plus data-match="<name>", messages with data-msg-*.
  */
 import { requestPasswordReset, signIn, signUp, verifyCode, type AuthResult } from './auth-client';
-import { preloadRecaptcha } from './recaptcha';
+import { mountRecaptcha, type Recaptcha } from './recaptcha';
 import { subscribeMember } from '../wix/members/member-store';
 import { alertFor, setBusy, type Message } from './form-ui';
 
@@ -31,10 +31,12 @@ function messageFor(mode: Mode, result: AuthResult): Message {
 			return { text: 'An account with this email already exists.', link: { href: ROUTES.login, label: 'Sign in instead' } };
 		case 'resetPassword':
 			return { text: 'Reset your password to continue.', link: { href: ROUTES.forgot, label: 'Reset password' } };
+		case 'captchaNotChecked':
+			return { text: "Tick \"I'm not a robot\" to continue." };
 		case 'missingCaptchaToken':
 		case 'invalidCaptchaToken':
 		case 'captchaRequired':
-			return { text: "We couldn't confirm you're human. Try again." };
+			return { text: "We couldn't confirm you're human. Tick \"I'm not a robot\" again." };
 		case 'captchaUnavailable':
 			return { text: "The security check didn't load. Check your connection or ad blocker, then try again." };
 		case 'ALREADY_LOGGED_IN':
@@ -119,7 +121,8 @@ function bind(form: HTMLFormElement) {
 	const initialTitle = title?.textContent ?? '';
 	const checkForm = bindFields(form, alert.clear);
 
-	if (mode === 'signup') preloadRecaptcha();
+	const captchaBox = form.querySelector<HTMLElement>('[data-auth-captcha]');
+	const captcha: Recaptcha | null = mode === 'signup' && captchaBox ? mountRecaptcha(captchaBox, alert.clear) : null;
 
 	const showStep = (step: 'form' | 'verify' | 'signed-in') => {
 		form.hidden = step !== 'form';
@@ -165,7 +168,7 @@ function bind(form: HTMLFormElement) {
 			}
 			const result =
 				mode === 'signup'
-					? await signUp({ firstName: value('firstName'), lastName: value('lastName'), email: value('email'), password })
+					? await signUp({ firstName: value('firstName'), lastName: value('lastName'), email: value('email'), password }, captcha!)
 					: await signIn(value('email'), password);
 			if (handle(result, form)) return;
 		} catch (err) {

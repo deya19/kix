@@ -51,6 +51,7 @@ const loginHref = returnTo === routes.account ? routes.login : `${routes.login}?
 			<Checkbox name="terms" required data-msg-required="Agree to the terms to continue">
 				I agree to the <a href={routes.terms}>Terms of Service</a> and <a href={routes.privacy}>Privacy Policy</a>.
 			</Checkbox>
+			<div class="k-captcha" data-auth-captcha></div>
 			<FormAlert />
 			<Button type="submit" size="auth" caps block loadingLabel="Creating account…">Create account</Button>
 			<Divider />
@@ -58,7 +59,6 @@ const loginHref = returnTo === routes.account ? routes.login : `${routes.login}?
 				<img slot="leading" class="k-btn__mark" src="/brand/google-g.svg" alt="" width="30" height="30" />
 				Continue with Google
 			</Button>
-			<p class="k-auth-legal">Protected by reCAPTCHA. Google's <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms</a> apply.</p>
 		</form>
 		<VerifyEmailStep />
 		<SignedInNotice />

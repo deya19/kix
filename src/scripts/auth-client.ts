@@ -7,7 +7,7 @@ import { login, verifyEmail } from '../wix/members/member-store';
 import type { LoginResult } from '../wix/members/auth-core';
 import { registerWithCaptcha } from '../wix/members/signup';
 import { sendRecoveryEmail, type RecoveryResult } from '../wix/members/recovery';
-import { recaptchaToken } from './recaptcha';
+import type { Recaptcha } from './recaptcha';
 
 export type AuthResult = LoginResult;
 
@@ -31,19 +31,25 @@ export function signIn(email: string, password: string): Promise<AuthResult> {
 	return login(email, password, { returnTo: returnTo() });
 }
 
-export async function signUp(input: SignUpInput): Promise<AuthResult> {
+export async function signUp(input: SignUpInput, captcha: Recaptcha): Promise<AuthResult> {
 	let token: string;
 	try {
-		token = await recaptchaToken('signup');
+		token = await captcha.token();
 	} catch {
 		return { state: 'FAILURE', errorCode: 'captchaUnavailable' };
 	}
+	if (!token) return { state: 'FAILURE', errorCode: 'captchaNotChecked' };
 	try {
 		sessionStorage.setItem(PENDING_NAME_KEY, JSON.stringify({ firstName: input.firstName, lastName: input.lastName }));
 	} catch {
 		/* storage disabled: the name can still be set on the account page */
 	}
-	const result = await registerWithCaptcha(input.email, input.password, token, returnTo());
+	let result: AuthResult;
+	try {
+		result = await registerWithCaptcha(input.email, input.password, token, returnTo());
+	} finally {
+		captcha.reset(); // single-use token
+	}
 	// Managed Astro: SUCCESS is the Wix authorization step; the callback writes the session.
 	if (result.state === 'SUCCESS' && result.redirectUrl) window.location.assign(result.redirectUrl);
 	return result;

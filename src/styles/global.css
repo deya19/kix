@@ -582,10 +582,8 @@
   .k-auth-note { font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-text-secondary); }
   .k-link--button { justify-self: center; background: none; border: 0; padding: 4px; cursor: pointer; font: inherit; font-size: var(--text-body); }
 
-  .k-auth-legal { font-size: var(--text-caption); line-height: var(--text-caption--line-height); color: var(--color-text-muted); text-align: center; }
-  /* Google allows hiding the invisible-reCAPTCHA badge when the page carries the attribution (k-auth-legal). */
-  .grecaptcha-badge { visibility: hidden; }
-  .k-auth-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  /* Wix's visible reCAPTCHA: Google's fixed 304×78 widget; the slot holds its height while it loads. */
+  .k-captcha { min-height: 78px; }
 
   .k-auth-switch { font-size: var(--text-body); line-height: var(--text-body--line-height); color: var(--color-text-secondary); text-align: center; }
   .k-auth-switch a { color: var(--color-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
