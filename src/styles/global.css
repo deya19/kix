@@ -606,11 +606,12 @@
   .k-account { position: relative; display: inline-grid; }
   .k-account__signin[aria-busy="true"] { pointer-events: none; opacity: 0.6; }
   .k-account__trigger {
-    display: grid; place-items: center; width: var(--size-icon-btn); height: var(--size-icon-btn);
+    /* Same box as the header's ghost icon buttons (36px), so the row keeps one line. */
+    display: grid; place-items: center; width: var(--size-icon-lg); height: var(--size-icon-lg);
     padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius-full);
   }
   .k-account__initial {
-    display: grid; place-items: center; width: var(--size-icon-lg); height: var(--size-icon-lg); border-radius: var(--radius-full);
+    display: grid; place-items: center; width: var(--size-icon-xl); height: var(--size-icon-xl); border-radius: var(--radius-full);
     background: var(--color-ink); color: var(--color-white);
     font-family: var(--font-display); font-weight: 600; font-size: var(--text-perk-sub); line-height: 1;
     transition: background-color var(--duration-fast) var(--ease-out);
