@@ -1,22 +1,43 @@
+---
+import '../styles/global.css';
+import '../styles/site.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** Social preview image, a path under public/ or an absolute URL. */
+	image?: string;
+	/** Page background: the warm default, or white (storefront pages). */
+	canvas?: 'warm' | 'white';
+}
+
+const { title = 'Kix', description, image, canvas = 'warm' } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+// Wix hosting's worker sees http behind its TLS edge; public URLs are always https.
+if (url.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(url.hostname)) url.protocol = 'https:';
+const imageUrl = image ? new URL(image, url).href : undefined;
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Wix Astro Basics</title>
+		<title>{title}</title>
+		{description && <meta name="description" content={description} />}
+		<link rel="canonical" href={url.href} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Kix" />
+		<meta property="og:title" content={title} />
+		{description && <meta property="og:description" content={description} />}
+		<meta property="og:url" content={url.href} />
+		{imageUrl && <meta property="og:image" content={imageUrl} />}
+		<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+		<slot name="head" />
 	</head>
-	<body>
+	<body class:list={[canvas === 'white' && 'k-canvas-white']}>
 		<slot />
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

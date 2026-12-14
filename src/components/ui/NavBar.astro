@@ -1,0 +1,36 @@
+---
+import IconButton from './IconButton.astro';
+
+interface Props {
+	links: { label: string; href: string }[];
+	current?: string;
+	/** boxed: the sheet's bordered nav. bar: the full-width site header (links centered). */
+	variant?: 'boxed' | 'bar';
+	class?: string;
+}
+
+const { links, current, variant = 'boxed', class: className } = Astro.props;
+---
+
+<header class:list={['k-nav', variant === 'bar' && 'k-nav--bar', className]}>
+	<!-- PLACEHOLDER: Kix wordmark (text) until a real logo asset exists -->
+	<a href="/" class="k-nav__brand" data-placeholder="kix-wordmark">KIX</a>
+	<nav aria-label="Main">
+		<ul class="k-nav__links">
+			{
+				links.map((l) => (
+					<li>
+						<a href={l.href} class="k-nav__link" aria-current={l.label === current ? 'page' : undefined}>
+							{l.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+	<div class="k-nav__actions">
+		<IconButton icon="bag" label="Bag" variant="ghost" href="/cart" />
+		<slot name="account"><IconButton icon="user" label="Account" variant="ghost" href="/account" /></slot>
+		<IconButton icon="menu" label="Menu" variant="ghost" class="k-nav__menu" />
+	</div>
+</header>

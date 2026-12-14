@@ -1,0 +1,55 @@
+---
+/**
+ * Sign in (prompt/03-auth-pages.md, wired in prompt/04-members.md): Wix Members through @wix/astro's
+ * /api/auth routes. `?returnTo=` (a same-site path) is where a sign-in lands; `?reset=1` is Wix's
+ * return from its password-reset page.
+ */
+import AuthLayout from '../components/site/AuthLayout.astro';
+import SignedInNotice from '../components/site/SignedInNotice.astro';
+import VerifyEmailStep from '../components/site/VerifyEmailStep.astro';
+import AuthCard from '../components/ui/AuthCard.astro';
+import Button from '../components/ui/Button.astro';
+import Divider from '../components/ui/Divider.astro';
+import FormAlert from '../components/ui/FormAlert.astro';
+import Input from '../components/ui/Input.astro';
+import { signInHero } from '../data/auth';
+import { routes, safeReturnTo } from '../data/home';
+
+const returnTo = safeReturnTo(Astro.url);
+const resetDone = Astro.url.searchParams.get('reset') === '1';
+const signupHref = returnTo === routes.account ? routes.signup : `${routes.signup}?returnTo=${encodeURIComponent(returnTo)}`;
+---
+
+<AuthLayout title="Sign in | Kix" description="Sign in to your Kix account." hero={signInHero}>
+	<AuthCard title="Sign in" class="auth__card">
+		<form class="auth-form" data-auth-form="signin" novalidate aria-labelledby="auth-title">
+			<div class="auth-form__fields auth-form__fields--labelled">
+				<Input
+					label="Email" labelVisible size="lg" type="email" name="email" placeholder="Enter your email"
+					autocomplete="email" required data-msg-required="Enter your email" data-msg-invalid="Enter a valid email"
+				/>
+				<Input
+					label="Password" labelVisible size="lg" type="password" name="password" placeholder="Enter your password"
+					autocomplete="current-password" required data-msg-required="Enter your password"
+				/>
+			</div>
+			<p class="auth-form__row">
+				<a href={routes.forgotPassword} class="k-link k-link--muted">Forgot password?</a>
+			</p>
+			<FormAlert tone="success" message={resetDone ? 'Password updated. Sign in with your new password.' : undefined} />
+			<Button type="submit" size="auth" caps block loadingLabel="Signing in…">Sign in</Button>
+			<Divider />
+			<Button href={routes.google(returnTo)} variant="secondary" size="auth" block loadingLabel="Connecting…" data-auth-google>
+				<img slot="leading" class="k-btn__mark" src="/brand/google-g.svg" alt="" width="30" height="30" />
+				Continue with Google
+			</Button>
+		</form>
+		<VerifyEmailStep />
+		<SignedInNotice />
+	</AuthCard>
+	<p class="k-auth-switch">New to Kix? <a href={signupHref}>Create account</a></p>
+</AuthLayout>
+
+<script>
+	import '../scripts/auth-form';
+</script>

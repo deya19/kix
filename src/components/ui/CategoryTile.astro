@@ -1,0 +1,19 @@
+---
+/** A category link: square photo tile with the category name under it. */
+interface Props {
+	name: string;
+	href: string;
+	/** "" renders the tile color only (a category with no image). */
+	imageUrl: string;
+	class?: string;
+}
+
+const { name, href, imageUrl, class: className } = Astro.props;
+---
+
+<a class:list={['k-cat-tile', className]} href={href}>
+	<span class="k-cat-tile__media">
+		{imageUrl && <img src={imageUrl} alt="" loading="lazy" width="640" height="640" />}
+	</span>
+	<span class="k-cat-tile__name">{name}</span>
+</a>

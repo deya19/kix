@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+	value?: number;
+	min?: number;
+	max?: number;
+	label?: string;
+	class?: string;
+}
+
+const { value = 1, min = 1, max = 10, label = 'Quantity', class: className } = Astro.props;
+---
+
+<div class:list={['k-stepper', className]} role="group" aria-label={label} data-k-stepper data-min={min} data-max={max}>
+	<button type="button" aria-label="Decrease quantity" data-step="-1" disabled={value <= min}><Icon name="minus" size="sm" /></button>
+	<output aria-live="polite">{value}</output>
+	<button type="button" aria-label="Increase quantity" data-step="1" disabled={value >= max}><Icon name="plus" size="sm" /></button>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-k-stepper]').forEach((root) => {
+		const out = root.querySelector('output')!;
+		const min = Number(root.dataset.min);
+		const max = Number(root.dataset.max);
+		const [dec, inc] = root.querySelectorAll<HTMLButtonElement>('button');
+		root.addEventListener('click', (e) => {
+			const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-step]');
+			if (!btn) return;
+			const next = Math.min(max, Math.max(min, Number(out.textContent) + Number(btn.dataset.step)));
+			out.textContent = String(next);
+			dec.disabled = next <= min;
+			inc.disabled = next >= max;
+			root.dispatchEvent(new CustomEvent('k-change', { detail: next, bubbles: true }));
+		});
+	});
+</script>

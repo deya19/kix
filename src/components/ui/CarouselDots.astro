@@ -1,0 +1,29 @@
+---
+/**
+ * Carousel slide pickers. Wired by src/scripts/carousel.ts through [data-carousel-dot].
+ * tone "dark": ink dot on a light stage; "light": white dots on a mid-tone stage.
+ */
+interface Props {
+	count: number;
+	/** What the slides are, for labels: "Go to slide 2 of 4". */
+	label?: string;
+	tone?: 'dark' | 'light';
+	class?: string;
+}
+
+const { count, label = 'slide', tone = 'dark', class: className } = Astro.props;
+---
+
+<div class:list={['k-dots', tone === 'light' && 'k-dots--light', className]}>
+	{
+		Array.from({ length: count }, (_, i) => (
+			<button
+				type="button"
+				class="k-dot"
+				data-carousel-dot={i}
+				aria-label={`Go to ${label} ${i + 1} of ${count}`}
+				aria-current={i === 0 ? 'true' : undefined}
+			/>
+		))
+	}
+</div>

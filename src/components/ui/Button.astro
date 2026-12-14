@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+type Props = {
+	variant?: 'primary' | 'secondary';
+	/** auth: the sign-in and create-account forms' tall buttons. */
+	size?: 'xl' | 'auth' | 'lg' | 'md' | 'sm';
+	href?: string;
+	icon?: IconName;
+	trailingIcon?: IconName;
+	block?: boolean;
+	/** Uppercase label (the auth forms' submit). */
+	caps?: boolean;
+	/** Render busy: spinner, aria-busy, disabled. Scripts toggle the same state at runtime. */
+	loading?: boolean;
+	/** Label shown while busy, e.g. "Signing in…". */
+	loadingLabel?: string;
+	/** Sheet-only: force a visual state for documentation. */
+	state?: 'hover' | 'pressed';
+	class?: string;
+} & Omit<HTMLAttributes<'button'>, 'class'>;
+
+const {
+	variant = 'primary', size = 'lg', href, icon, trailingIcon, block, caps, loading, loadingLabel, state, class: className,
+	type = 'button', disabled, ...rest
+} = Astro.props;
+const hasLeading = Astro.slots.has('leading');
+const canLoad = loading || loadingLabel !== undefined;
+const classes = [
+	'k-btn', `k-btn--${variant}`, size !== 'lg' && `k-btn--${size}`, block && 'k-btn--block', caps && 'k-btn--caps',
+	hasLeading && 'k-btn--grouped', trailingIcon && 'k-btn--has-trail', state && `is-${state}`, className,
+];
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+	class:list={classes}
+	href={href}
+	type={href ? undefined : type}
+	disabled={href ? undefined : disabled || loading}
+	aria-busy={loading ? 'true' : undefined}
+	data-loading-label={canLoad ? loadingLabel : undefined}
+	{...rest}
+>
+	{canLoad && <Icon name="loader" class="k-btn__spinner" />}
+	{icon && <Icon name={icon} />}
+	<slot name="leading" />
+	<span class="k-btn__label">{loading && loadingLabel ? loadingLabel : <slot />}</span>
+	{trailingIcon && <Icon name={trailingIcon} size="sm" />}
+</Tag>

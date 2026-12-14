@@ -26,3 +26,10 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Wix Headless kit run markers
+.install-exit
+.install.log
+.seed-exit
+seed.log
+seed-result.json

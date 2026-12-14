@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AccountMenu from './AccountMenu.astro';
+import NavBar from '../ui/NavBar.astro';
+import AuthHero from './AuthHero.astro';
+import type { AuthHeroContent } from '../../data/auth';
+import { navLinks } from '../../data/home';
+
+interface Props {
+	title: string;
+	description: string;
+	hero: AuthHeroContent;
+}
+
+const { title, description, hero } = Astro.props;
+---
+
+<Layout title={title} description={description} canvas="white">
+	<Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
+	<NavBar links={navLinks} variant="bar"><AccountMenu slot="account" /></NavBar>
+	<main class="k-auth-page auth">
+		<AuthHero hero={hero} class="auth__hero" />
+		<div class="auth__side">
+			<slot />
+		</div>
+	</main>
+</Layout>

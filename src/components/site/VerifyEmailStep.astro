@@ -1,0 +1,20 @@
+---
+/**
+ * The email-code step of sign in / create account (prompt/04-members.md). Hidden until Wix answers
+ * EMAIL_VERIFICATION_REQUIRED; auth-form.ts shows it and posts the code to /api/auth/verify-email.
+ */
+import Button from '../ui/Button.astro';
+import FormAlert from '../ui/FormAlert.astro';
+import Input from '../ui/Input.astro';
+---
+
+<form class="auth-form" data-auth-verify novalidate hidden aria-labelledby="auth-title">
+	<p class="k-auth-note">We sent a code to your email. Enter it here to continue. It works in this browser for 15 minutes.</p>
+	<Input
+		label="Verification code" labelVisible size="lg" name="verificationCode" id="verification-code" inputmode="numeric"
+		autocomplete="one-time-code" placeholder="Enter the code" required data-msg-required="Enter the code from your email"
+	/>
+	<FormAlert />
+	<Button type="submit" size="auth" caps block loadingLabel="Verifying…">Verify</Button>
+	<button type="button" class="k-link k-link--muted k-link--button" data-auth-restart>Start again</button>
+</form>

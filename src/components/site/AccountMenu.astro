@@ -1,0 +1,87 @@
+---
+/**
+ * The header's account control (prompt/04-members.md), on the kit's member store.
+ * Loading: the user icon, inert. Visitor: the icon links to sign in (returning here).
+ * Member: their initial opens a small panel with name, email, Account and Sign out.
+ * Disclosure pattern (button + aria-expanded + panel of links), not an ARIA menu.
+ * Sign out is a native form post: Wix's logout redirects through Wix.
+ */
+import Icon from '../ui/Icon.astro';
+import { routes } from '../../data/home';
+---
+
+<div class="k-account" data-k-account>
+	<a href={routes.login} class="k-icon-btn k-icon-btn--ghost k-account__signin" aria-label="Sign in" aria-busy="true" data-k-account-signin>
+		<Icon name="user" />
+	</a>
+	<button type="button" class="k-account__trigger" aria-expanded="false" aria-controls="k-account-panel" hidden data-k-account-trigger>
+		<span class="k-account__initial" aria-hidden="true" data-k-account-initial></span>
+		<span class="sr-only">Account menu</span>
+	</button>
+	<div class="k-account__panel" id="k-account-panel" hidden data-k-account-panel>
+		<p class="k-account__name" data-k-account-name></p>
+		<p class="k-account__email" data-k-account-email></p>
+		<ul class="k-account__links">
+			<li><a href={routes.account} class="k-account__item"><Icon name="user" size="sm" />Account</a></li>
+			<li>
+				<form method="post" action="/api/auth/logout?returnToUrl=/">
+					<button type="submit" class="k-account__item"><Icon name="arrow-right" size="sm" />Sign out</button>
+				</form>
+			</li>
+		</ul>
+	</div>
+</div>
+
+<script>
+	import { subscribeMember } from '../../wix/members/member-store';
+
+	document.querySelectorAll<HTMLElement>('[data-k-account]').forEach((root) => {
+		const signin = root.querySelector<HTMLAnchorElement>('[data-k-account-signin]')!;
+		const trigger = root.querySelector<HTMLButtonElement>('[data-k-account-trigger]')!;
+		const panel = root.querySelector<HTMLElement>('[data-k-account-panel]')!;
+		const initial = root.querySelector<HTMLElement>('[data-k-account-initial]')!;
+		const name = root.querySelector<HTMLElement>('[data-k-account-name]')!;
+		const email = root.querySelector<HTMLElement>('[data-k-account-email]')!;
+
+		// Visitors come back to the page they were on.
+		const here = location.pathname + location.search;
+		if (!['/login', '/signup', '/forgot-password'].includes(location.pathname)) {
+			signin.href = `/login?returnTo=${encodeURIComponent(here)}`;
+		}
+
+		const setOpen = (open: boolean, focusTrigger = false) => {
+			panel.hidden = !open;
+			trigger.setAttribute('aria-expanded', String(open));
+			if (!open && focusTrigger) trigger.focus();
+		};
+
+		trigger.addEventListener('click', () => setOpen(panel.hidden));
+		root.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && !panel.hidden) setOpen(false, true);
+		});
+		document.addEventListener('click', (e) => {
+			if (!panel.hidden && !root.contains(e.target as Node)) setOpen(false);
+		});
+		root.addEventListener('focusout', (e) => {
+			if (!panel.hidden && !root.contains(e.relatedTarget as Node | null)) setOpen(false);
+		});
+
+		subscribeMember((s) => {
+			if (s.loading) return;
+			signin.removeAttribute('aria-busy');
+			const member = s.loggedIn;
+			signin.hidden = member;
+			trigger.hidden = !member;
+			if (!member) {
+				setOpen(false);
+				return;
+			}
+			const display = s.member?.displayName || 'Member';
+			initial.textContent = display.charAt(0).toUpperCase();
+			name.textContent = display;
+			email.textContent = s.member?.loginEmail ?? '';
+			email.hidden = !s.member?.loginEmail;
+			trigger.setAttribute('aria-label', `Account menu for ${display}`);
+		});
+	});
+</script>

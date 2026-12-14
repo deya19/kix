@@ -1,0 +1,35 @@
+---
+interface Props {
+	label?: string;
+	sizes: { label: string; available?: boolean }[];
+	selected?: string;
+	class?: string;
+}
+
+const { label = 'Size', sizes, selected, class: className } = Astro.props;
+const firstFocusable = selected ?? sizes.find((s) => s.available !== false)?.label;
+---
+
+<div class:list={['k-sizes', className]} role="radiogroup" aria-label={label} data-k-select-group>
+	{
+		sizes.map((s) => (
+			<button
+				type="button"
+				class="k-size"
+				role="radio"
+				aria-checked={(s.label === selected) ? "true" : "false"}
+				tabindex={s.label === firstFocusable ? 0 : -1}
+				disabled={s.available === false}
+				data-k-item
+				data-value={s.label}
+			>
+				{s.label}
+			</button>
+		))
+	}
+</div>
+
+<script>
+	import { initSelectGroups } from '../../scripts/select-group';
+	initSelectGroups();
+</script>

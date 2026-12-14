@@ -1,0 +1,16 @@
+---
+/**
+ * Shown in place of the auth forms when the visitor is already a member (prompt/04-members.md).
+ * Sign out is a native form post: Wix's logout redirects through Wix and can't run from fetch.
+ */
+import Button from '../ui/Button.astro';
+import { routes } from '../../data/home';
+---
+
+<div class="auth-form" data-auth-signed-in hidden>
+	<p class="k-auth-note">You're already signed in to Kix.</p>
+	<Button href={routes.account} size="auth" caps block>Go to your account</Button>
+	<form method="post" action="/api/auth/logout?returnToUrl=/">
+		<Button type="submit" variant="secondary" size="auth" block>Sign out</Button>
+	</form>
+</div>

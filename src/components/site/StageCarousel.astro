@@ -1,0 +1,82 @@
+---
+/**
+ * Full-bleed product stage carousel: the home hero and the "Built for what's next" banner.
+ * Composes design-system primitives only. Slides switch through src/scripts/carousel.ts;
+ * without JS the first slide shows.
+ */
+import Button from '../ui/Button.astro';
+import CarouselDots from '../ui/CarouselDots.astro';
+import IconButton from '../ui/IconButton.astro';
+import type { StageSlide } from '../../data/home';
+import type { ProductSummary } from '../../wix/storefront/types';
+import { routes } from '../../data/home';
+
+interface Props {
+	slides: (StageSlide & { product: ProductSummary })[];
+	/** hero: the page's h1 on slide 1, arrows + dots. banner: smaller title, dots only. */
+	variant: 'hero' | 'banner';
+	label: string;
+	class?: string;
+}
+
+const { slides, variant, label, class: className } = Astro.props;
+const id = `stage-${variant}`;
+---
+
+<section
+	class:list={['k-stage', `k-stage--${variant}`, className]}
+	aria-roledescription="carousel"
+	aria-label={label}
+	data-carousel
+>
+	<div class="k-stage__track" id={`${id}-track`} aria-live="polite">
+		{
+			slides.map((s, i) => {
+				const Heading = variant === 'hero' && i === 0 ? 'h1' : 'h2';
+				return (
+					<div
+						class:list={['k-stage__slide', `k-stage__slide--${s.tone}`]}
+						role="group"
+						aria-roledescription="slide"
+						aria-label={`${i + 1} of ${slides.length}`}
+						data-carousel-slide={i}
+						hidden={i !== 0}
+					>
+						<div class="k-stage__copy">
+							<p class="k-stage__eyebrow">{s.eyebrow}</p>
+							<Heading class="k-stage__title">{s.title ?? s.product.name}</Heading>
+							<p class="k-stage__text">{s.text}</p>
+							<Button href={routes.product(s.productSlug)} size="xl" class="k-stage__cta">
+								{s.cta}
+								<span class="sr-only">: {s.product.name}</span>
+							</Button>
+						</div>
+						<img
+							class="k-stage__img"
+							src={s.image}
+							alt={s.product.name}
+							width="1024"
+							height="1024"
+							loading={i === 0 ? 'eager' : 'lazy'}
+							fetchpriority={variant === 'hero' && i === 0 ? 'high' : undefined}
+						/>
+					</div>
+				);
+			})
+		}
+	</div>
+	<CarouselDots count={slides.length} label="slide" tone={variant === 'hero' ? 'dark' : 'light'} class="k-stage__dots" />
+	{
+		variant === 'hero' && (
+			<div class="k-stage__arrows">
+				<IconButton icon="arrow-left" label="Previous slide" variant="round" data-carousel-prev aria-controls={`${id}-track`} />
+				<IconButton icon="arrow-right" label="Next slide" variant="round" data-carousel-next aria-controls={`${id}-track`} />
+			</div>
+		)
+	}
+</section>
+
+<script>
+	import { initCarousels } from '../../scripts/carousel';
+	initCarousels();
+</script>

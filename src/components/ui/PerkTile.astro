@@ -1,0 +1,22 @@
+---
+/** A benefit tile: icon, title and one line of supporting text. */
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+	icon: IconName;
+	title: string;
+	text: string;
+	class?: string;
+}
+
+const { icon, title, text, class: className } = Astro.props;
+---
+
+<div class:list={['k-perk', className]}>
+	<Icon name={icon} class="k-perk__icon" />
+	<div>
+		<p class="k-perk__title">{title}</p>
+		<p class="k-perk__text">{text}</p>
+	</div>
+</div>

@@ -1,0 +1,241 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/ui/Button.astro';
+import IconButton from '../components/ui/IconButton.astro';
+import Input from '../components/ui/Input.astro';
+import Select from '../components/ui/Select.astro';
+import QuantityStepper from '../components/ui/QuantityStepper.astro';
+import NavBar from '../components/ui/NavBar.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Chip from '../components/ui/Chip.astro';
+import ProductCard from '../components/ui/ProductCard.astro';
+import ThumbnailStrip from '../components/ui/ThumbnailStrip.astro';
+import Badge from '../components/ui/Badge.astro';
+import Icon from '../components/ui/Icon.astro';
+import SelectorsDemo from '../components/ui/react/SelectorsDemo';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import CategoryTile from '../components/ui/CategoryTile.astro';
+import PerkTile from '../components/ui/PerkTile.astro';
+import CarouselDots from '../components/ui/CarouselDots.astro';
+import Checkbox from '../components/ui/Checkbox.astro';
+import Divider from '../components/ui/Divider.astro';
+import FormAlert from '../components/ui/FormAlert.astro';
+import AuthCard from '../components/ui/AuthCard.astro';
+import {
+	brandColors, typeScale, navLinks, breadcrumb, sportChips, productCards,
+	thumbnails, swatches, sizes, badges, iconGrid,
+} from '../data/design-system';
+
+const sizeOptions = sizes.map((s) => ({ value: s.label, label: s.label }));
+---
+
+<Layout title="Design system · Kix">
+	<main class="ds-page">
+		<h1 class="sr-only">Kix design system</h1>
+
+		<!-- Row 1 -->
+		<div class="ds-row ds-row--1">
+			<section class="k-panel" aria-labelledby="ds-colors">
+				<h2 id="ds-colors" class="k-panel__title">Brand Colors</h2>
+				<p class="k-panel__sub">Core palette and semantic colors used across the app.</p>
+				<ul class="ds-colors">
+					{
+						brandColors.map((c) => (
+							<li class="ds-color k-swatch-label">
+								<span class="k-color-dot" style={`--swatch: var(${c.token})`} />
+								<span>{c.name}</span>
+								<span class="text-text-secondary">{c.hex}</span>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section class="k-panel" aria-labelledby="ds-type">
+				<h2 id="ds-type" class="k-panel__title">Typography</h2>
+				<p class="k-panel__sub">Clean, bold and minimal type scale.</p>
+				<div class="ds-type">
+					<div>
+						<p class="font-display font-bold text-hero tracking-tight" aria-hidden="true">Aa</p>
+						<p class="k-h3 font-bold mt-1">Inter Tight</p>
+						<p class="font-display font-bold text-[22px] leading-7 mt-7">New Release</p>
+						<p class="font-display font-semibold text-[18px] leading-6 mt-1">Kix Court 1 Retro</p>
+					</div>
+					<dl class="ds-type__scale">
+						{
+							typeScale.map((t) => (
+								<>
+									<dt class="k-small font-display font-medium">{t.name}</dt>
+									<dd class="k-small text-text-secondary">{t.spec}</dd>
+								</>
+							))
+						}
+					</dl>
+					<p class="k-small text-text-secondary ds-type__wide">Timeless style. Reimagined for today.</p>
+					<p class="k-small text-text-secondary ds-type__wide">A modern classic with heritage details and premium materials.</p>
+				</div>
+			</section>
+
+			<section class="k-panel" aria-labelledby="ds-buttons">
+				<h2 id="ds-buttons" class="k-panel__title">Buttons</h2>
+				<p class="k-panel__sub">Primary, secondary and icon buttons.</p>
+				<div class="ds-stack">
+					<Button icon="bag" trailingIcon="chevron-right" block>Add to Cart</Button>
+					<Button variant="secondary" size="md" trailingIcon="chevron-right" block>Shop Now</Button>
+					<div class="ds-icon-row">
+						<IconButton icon="heart" label="Save to favorites" aria-pressed="false" />
+						<IconButton icon="share" label="Share" />
+						<IconButton icon="bookmark" label="Save design" />
+						<IconButton icon="bag" label="Add to bag" variant="solid" />
+					</div>
+					<div class="ds-states">
+						<Button size="sm">Default</Button>
+						<Button size="sm" state="hover">Hover</Button>
+						<Button size="sm" state="pressed">Pressed</Button>
+						<Button size="sm" disabled>Disabled</Button>
+					</div>
+					<Button variant="secondary" size="md" icon="bookmark" trailingIcon="chevron-right" block>Save Design</Button>
+				</div>
+			</section>
+
+			<section class="k-panel" aria-labelledby="ds-inputs">
+				<h2 id="ds-inputs" class="k-panel__title">Input Fields</h2>
+				<p class="k-panel__sub">Form elements and dropdowns.</p>
+				<div class="ds-stack">
+					<Input label="Search products" icon="search" type="search" placeholder="Search products..." />
+					<div class="ds-inline">
+						<Select label="Size" placeholder="Size" options={sizeOptions} />
+						<QuantityStepper />
+					</div>
+					<Input label="Email address" type="email" placeholder="Email address" autocomplete="email" />
+					<Input label="Password" type="password" placeholder="Password" autocomplete="current-password" />
+				</div>
+			</section>
+		</div>
+
+		<!-- Row 2 -->
+		<div class="ds-row ds-row--2">
+			<section class="k-panel" aria-labelledby="ds-nav">
+				<h2 id="ds-nav" class="k-panel__title">Navigation</h2>
+				<p class="k-panel__sub">Header, category navigation and footer style.</p>
+				<div class="ds-stack">
+					<NavBar links={navLinks} current="MEN" />
+					<Breadcrumb items={breadcrumb} />
+					<Chip label="Sport" items={sportChips} selected="All" class="mt-6" />
+				</div>
+			</section>
+
+			<section class="k-panel" aria-labelledby="ds-cards">
+				<h2 id="ds-cards" class="k-panel__title">Product Card Variations</h2>
+				<p class="k-panel__sub">Different styles used across the app for variety.</p>
+				<div class="ds-cards">
+					{productCards.map((p) => <ProductCard product={p} />)}
+				</div>
+			</section>
+		</div>
+
+		<!-- Row 3 -->
+		<div class="ds-row ds-row--3">
+			<section class="k-panel min-w-0" aria-labelledby="ds-thumbs">
+				<h2 id="ds-thumbs" class="k-panel__title">Thumbnails</h2>
+				<p class="k-panel__sub">Product image thumbnails and view selector.</p>
+				<div class="ds-thumbs-wrap">
+					<ThumbnailStrip items={thumbnails} selected="Side" />
+				</div>
+			</section>
+
+			<section class="k-panel" aria-labelledby="ds-selectors">
+				<h2 id="ds-selectors" class="k-panel__title">Selectors</h2>
+				<p class="k-panel__sub">Color, size and variant selection.</p>
+				<SelectorsDemo client:load colors={swatches} sizes={sizes} selectedColor="Red" selectedSize="8" />
+			</section>
+
+			<section class="k-panel" aria-labelledby="ds-badges">
+				<h2 id="ds-badges" class="k-panel__title">Badges</h2>
+				<p class="k-panel__sub">Product, sale and status badges.</p>
+				<div class="ds-badges">
+					{badges.map((b) => <Badge variant={b.variant}>{b.label}</Badge>)}
+				</div>
+			</section>
+
+			<section class="k-panel" aria-labelledby="ds-icons">
+				<h2 id="ds-icons" class="k-panel__title">Icons</h2>
+				<p class="k-panel__sub">Minimal line icons (24px)</p>
+				<ul class="ds-icons">
+					{iconGrid.map((name) => <li><Icon name={name} label={name} /></li>)}
+				</ul>
+			</section>
+		</div>
+
+		<!-- Storefront scale primitives, added for the home page (prompt/02-home-page.md). -->
+		<section class="k-panel" aria-labelledby="ds-storefront">
+			<h2 id="ds-storefront" class="k-panel__title">Storefront</h2>
+			<p class="k-panel__sub">Section header, category tile, perk tile, carousel controls, XL button, storefront cards</p>
+			<div class="ds-storefront">
+				<SectionHeader title="Shop by Category" href="#" class="ds-storefront__wide" />
+				<CategoryTile name="Lifestyle" href="#" imageUrl="/home/categories/lifestyle.webp" />
+				<CategoryTile name="No image" href="#" imageUrl="" />
+				<ProductCard product={{ name: 'Kix Court 1 Retro', href: '#', image: { src: '/home/kix-court-1-retro--team-red-white.webp', alt: 'Kix Court 1 Retro' }, price: '$229', addHref: '#' }} layout="inline" aspect="wide" size="lg" />
+				<ProductCard product={{ name: 'Kix Sandlot Suede', href: '#', image: { src: '/home/kix-sandlot-suede--wheat.webp', alt: 'Kix Sandlot Suede' }, price: '$119', addHref: '#' }} aspect="square" size="lg" />
+				<div class="ds-stack">
+					<Button size="xl">Shop Now</Button>
+					<div class="ds-inline">
+						<IconButton icon="arrow-left" label="Previous slide" variant="round" />
+						<IconButton icon="arrow-right" label="Next slide" variant="round" />
+					</div>
+					<CarouselDots count={4} />
+				</div>
+				<PerkTile icon="truck" title="Member Shipping Perks" text="Shipping benefits for members" class="ds-storefront__wide" />
+			</div>
+		</section>
+
+		<!-- Form primitives, added for sign in and create account (prompt/03-auth-pages.md). -->
+		<section class="k-panel" aria-labelledby="ds-forms">
+			<h2 id="ds-forms" class="k-panel__title">Forms</h2>
+			<p class="k-panel__sub">Labelled and error fields, checkbox, divider, form alerts (error, success), auth buttons, auth card, account menu</p>
+			<div class="ds-forms">
+				<div class="ds-stack">
+					<Input label="Email" labelVisible size="lg" type="email" placeholder="Enter your email" id="ds-f-email" />
+					<Input label="Email" labelVisible size="lg" type="email" value="bad@" error="Enter a valid email" id="ds-f-email-err" />
+					<Input label="Password" size="lg" type="password" placeholder="Password" id="ds-f-pass" />
+					<Checkbox id="ds-f-check">I agree to the <a href="#">Terms of Service</a></Checkbox>
+					<Checkbox id="ds-f-check-on" checked>Checked</Checkbox>
+					<Checkbox id="ds-f-check-err" error="Agree to the terms to continue">With error</Checkbox>
+				</div>
+				<div class="ds-stack">
+					<Button size="auth" caps block>Sign in</Button>
+					<Button size="auth" caps block loading loadingLabel="Signing in…">Sign in</Button>
+					<Divider />
+					<Button variant="secondary" size="auth" block>
+						<img slot="leading" class="k-btn__mark" src="/brand/google-g.svg" alt="" width="30" height="30" />
+						Continue with Google
+					</Button>
+					<Button variant="secondary" size="auth" block loading loadingLabel="Connecting…">Continue with Google</Button>
+					<FormAlert message="That email and password don't match." />
+					<FormAlert tone="success" message="Password updated. Sign in with your new password." />
+				</div>
+				<AuthCard title="Sign in" titleId="ds-auth-card">
+					<p class="k-small">Card content goes here.</p>
+				</AuthCard>
+				<div class="ds-stack">
+					<p class="k-small">Account menu: loading, visitor, member (open)</p>
+					<div class="ds-account-row">
+						<span class="k-icon-btn k-icon-btn--ghost k-account__signin" aria-busy="true"><Icon name="user" /></span>
+						<span class="k-icon-btn k-icon-btn--ghost"><Icon name="user" /></span>
+						<div class="k-account">
+							<span class="k-account__trigger" aria-expanded="true"><span class="k-account__initial">A</span></span>
+							<div class="k-account__panel">
+								<p class="k-account__name">Alex Rivera</p>
+								<p class="k-account__email">alex@example.com</p>
+								<ul class="k-account__links">
+									<li><span class="k-account__item"><Icon name="user" size="sm" />Account</span></li>
+									<li><span class="k-account__item"><Icon name="arrow-right" size="sm" />Sign out</span></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

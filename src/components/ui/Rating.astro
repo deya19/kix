@@ -1,0 +1,32 @@
+---
+/**
+ * Star rating, 0–5 in halves. Only render with real review data (AGENTS.md: never invent ratings).
+ */
+import { Star } from '@lucide/astro';
+
+interface Props {
+	value: number;
+	class?: string;
+}
+
+const { value, class: className } = Astro.props;
+const v = Math.max(0, Math.min(5, Math.round(value * 2) / 2));
+---
+
+<span class:list={['k-rating', className]} role="img" aria-label={`Rated ${v} out of 5`}>
+	{
+		[0, 1, 2, 3, 4].map((i) => {
+			const fill = Math.max(0, Math.min(1, v - i));
+			return (
+				<span class="k-rating__star">
+					<Star class="k-rating__bg" aria-hidden="true" />
+					{fill > 0 && (
+						<span class="k-rating__fill" style={`width: ${fill * 100}%`}>
+							<Star aria-hidden="true" />
+						</span>
+					)}
+				</span>
+			);
+		})
+	}
+</span>

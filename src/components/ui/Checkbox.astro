@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Props = {
+	/** Server-rendered error; auth-form.ts sets it live through the same element. */
+	error?: string;
+	class?: string;
+} & Omit<HTMLAttributes<'input'>, 'class' | 'type'>;
+
+const { error, class: className, id: idProp, ...rest } = Astro.props;
+const id = idProp ?? `k-check-${rest.name ?? Math.random().toString(36).slice(2, 8)}`;
+const errorId = `${id}-error`;
+---
+
+<div class:list={['k-check-wrap', className]}>
+	<label class="k-check" for={id}>
+		<input id={id} type="checkbox" class="k-check__input" aria-invalid={error ? 'true' : undefined} aria-describedby={errorId} {...rest} />
+		<span class="k-check__box" aria-hidden="true"><Icon name="check" size="sm" /></span>
+		<span class="k-check__label"><slot /></span>
+	</label>
+	<p id={errorId} class="k-input__error" hidden={!error}>
+		<Icon name="alert" size="sm" />
+		<span data-k-error-text>{error}</span>
+	</p>
+</div>

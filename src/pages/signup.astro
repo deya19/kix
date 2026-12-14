@@ -1,0 +1,71 @@
+---
+/**
+ * Create account (prompt/03-auth-pages.md, wired in prompt/04-members.md): Wix Members through
+ * @wix/astro's /api/auth/signup with an invisible reCAPTCHA token. Names are saved on /account after
+ * the session starts, because the signup route takes email and password only.
+ */
+import AuthLayout from '../components/site/AuthLayout.astro';
+import SignedInNotice from '../components/site/SignedInNotice.astro';
+import VerifyEmailStep from '../components/site/VerifyEmailStep.astro';
+import AuthCard from '../components/ui/AuthCard.astro';
+import Button from '../components/ui/Button.astro';
+import Checkbox from '../components/ui/Checkbox.astro';
+import Divider from '../components/ui/Divider.astro';
+import FormAlert from '../components/ui/FormAlert.astro';
+import Input from '../components/ui/Input.astro';
+import { signUpHero } from '../data/auth';
+import { routes, safeReturnTo } from '../data/home';
+
+const returnTo = safeReturnTo(Astro.url);
+const loginHref = returnTo === routes.account ? routes.login : `${routes.login}?returnTo=${encodeURIComponent(returnTo)}`;
+---
+
+<AuthLayout title="Create account | Kix" description="Create a Kix account." hero={signUpHero}>
+	<AuthCard title="Create account" class="auth__card">
+		<form class="auth-form" data-auth-form="signup" novalidate aria-labelledby="auth-title">
+			<div class="auth-form__fields">
+				<div class="auth-form__names">
+					<Input
+						label="First name" size="lg" name="firstName" placeholder="First name" autocomplete="given-name"
+						required data-msg-required="Enter your first name"
+					/>
+					<Input
+						label="Last name" size="lg" name="lastName" placeholder="Last name" autocomplete="family-name"
+						required data-msg-required="Enter your last name"
+					/>
+				</div>
+				<Input
+					label="Email address" size="lg" type="email" name="email" placeholder="Email address" autocomplete="email"
+					required data-msg-required="Enter your email" data-msg-invalid="Enter a valid email"
+				/>
+				<Input
+					label="Password" size="lg" type="password" name="password" placeholder="Password" autocomplete="new-password"
+					required minlength={8} data-msg-required="Enter a password" data-msg-short="Use at least 8 characters"
+				/>
+				<Input
+					label="Confirm password" size="lg" type="password" name="confirmPassword" placeholder="Confirm password"
+					autocomplete="new-password" required data-match="password" data-msg-required="Confirm your password"
+					data-msg-mismatch="Passwords don't match"
+				/>
+			</div>
+			<Checkbox name="terms" required data-msg-required="Agree to the terms to continue">
+				I agree to the <a href={routes.terms}>Terms of Service</a> and <a href={routes.privacy}>Privacy Policy</a>.
+			</Checkbox>
+			<div class="k-captcha" data-auth-captcha></div>
+			<FormAlert />
+			<Button type="submit" size="auth" caps block loadingLabel="Creating account…">Create account</Button>
+			<Divider />
+			<Button href={routes.google(returnTo)} variant="secondary" size="auth" block loadingLabel="Connecting…" data-auth-google>
+				<img slot="leading" class="k-btn__mark" src="/brand/google-g.svg" alt="" width="30" height="30" />
+				Continue with Google
+			</Button>
+		</form>
+		<VerifyEmailStep />
+		<SignedInNotice />
+	</AuthCard>
+	<p class="k-auth-switch">Already a member? <a href={loginHref}>Sign in</a></p>
+</AuthLayout>
+
+<script>
+	import '../scripts/auth-form';
+</script>

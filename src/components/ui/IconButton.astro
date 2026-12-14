@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+type Props = {
+	icon: IconName;
+	label: string;
+	variant?: 'outline' | 'solid' | 'ghost' | 'round';
+	size?: 'md' | 'sm';
+	href?: string;
+	class?: string;
+} & Omit<HTMLAttributes<'button'>, 'class'>;
+
+const { icon, label, variant = 'outline', size = 'md', href, class: className, type = 'button', ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+	class:list={['k-icon-btn', variant !== 'outline' && `k-icon-btn--${variant}`, size === 'sm' && 'k-icon-btn--sm', className]}
+	href={href}
+	type={href ? undefined : type}
+	aria-label={label}
+	{...rest}
+>
+	<Icon name={icon} size={size === 'sm' ? 'sm' : 'md'} />
+</Tag>

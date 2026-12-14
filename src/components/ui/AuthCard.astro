@@ -1,0 +1,15 @@
+---
+interface Props {
+	title: string;
+	/** id for the title, so the form can be labelled by it. */
+	titleId?: string;
+	class?: string;
+}
+
+const { title, titleId = 'auth-title', class: className } = Astro.props;
+---
+
+<section class:list={['k-auth-card', className]} aria-labelledby={titleId}>
+	<h1 id={titleId} class="k-auth-card__title">{title}</h1>
+	<slot />
+</section>

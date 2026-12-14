@@ -1,0 +1,22 @@
+---
+import type { AuthHeroContent } from '../../data/auth';
+
+interface Props {
+	hero: AuthHeroContent;
+	class?: string;
+}
+
+const { hero, class: className } = Astro.props;
+---
+
+<div class:list={['k-auth-hero', `k-auth-hero--${hero.tone}`, className]}>
+	<div class="auth-hero__copy">
+		<p class="k-auth-hero__title">
+			{hero.title.map((line, i) => (i === 0 ? line : [<br />, line]))}
+		</p>
+		<p class="k-auth-hero__lead auth-hero__lead">
+			{hero.lead.split('\n').map((line, i) => (i === 0 ? line : [<br />, line]))}
+		</p>
+	</div>
+	<img class="k-auth-hero__photo auth-hero__photo" src={hero.image} alt={hero.alt} width="1200" height="1200" fetchpriority="high" />
+</div>

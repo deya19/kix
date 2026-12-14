@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type Props = {
+	label: string;
+	placeholder?: string;
+	options: { value: string; label: string; disabled?: boolean }[];
+	class?: string;
+} & Omit<HTMLAttributes<'select'>, 'class'>;
+
+const { label, placeholder, options, class: className, ...rest } = Astro.props;
+---
+
+<label class:list={['k-field k-select', className]}>
+	<span class="sr-only">{label}</span>
+	<select {...rest}>
+		{placeholder && <option value="" selected>{placeholder}</option>}
+		{options.map((o) => <option value={o.value} disabled={o.disabled}>{o.label}</option>)}
+	</select>
+	<Icon name="chevron-down" size="sm" class="k-select__chevron" />
+</label>
